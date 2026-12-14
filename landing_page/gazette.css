@@ -1,0 +1,259 @@
+* { box-sizing: border-box; }
+:root {
+  --sage: #dce5c9; --sage-deep: #b8c9a3; --sage-border: #9db5a1;
+  --sage-ink: #536b5c; --paper: #fffdf3; --paper-border: #e7dcc7;
+  --ink: #4d352a; --rose: #df8995; --rose-light: #efa3aa;
+  --rose-dark: #a85f70; --muted: #6e6356;
+  --shadow: 0 15px 35px rgba(77, 53, 42, 0.13);
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--sage); color: var(--ink); font-family: "Libre Baskerville", Georgia, serif; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+.primary-button, .outline-button {
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  border-radius: 13px; padding: 14px 25px; min-height: 48px;
+  font: 600 0.96rem "DM Sans", sans-serif;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.primary-button { border: 2px solid var(--rose-dark); background: linear-gradient(145deg, var(--rose-light), var(--rose)); color: #fffdf8; box-shadow: 0 5px 0 var(--rose-dark), 0 10px 20px rgba(77, 53, 42, 0.16); }
+.primary-button:hover { background: var(--rose); transform: translateY(-2px); }
+.outline-button { border: 2px solid var(--sage-border); background: var(--paper); color: var(--sage-ink); box-shadow: 0 4px 0 #c2c8b7; }
+.outline-button:hover { background: #eef4e5; transform: translateY(-2px); }
+.text-back { background: var(--paper); border: 1.5px solid var(--sage-border); border-radius: 10px; padding: 8px 14px; font: 600 0.88rem "DM Sans", sans-serif; color: var(--sage-ink); display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+/*  5. READER'S GAZETTE SCREEN */
+
+.gazette-screen {
+    background: var(--sage);
+    flex-direction: column;
+    padding: 32px clamp(20px, 5vw, 64px) 56px;
+}
+
+.gazette-header {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto 30px;
+    text-align: center;
+    position: relative;
+}
+
+.text-back {
+    background: var(--paper);
+    border: 1.5px solid var(--sage-border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font: 600 0.88rem "DM Sans", sans-serif;
+    color: var(--sage-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gazette-header .text-back {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.gazette-kicker {
+    font: 700 0.72rem "DM Sans", sans-serif;
+    letter-spacing: 0.2em;
+    color: var(--rose-dark);
+    margin: 10px 0 8px;
+}
+
+.gazette-header h1 {
+    font: 700 clamp(1.8rem, 4vw, 2.8rem) "Playfair Display", serif;
+    letter-spacing: 0.04em;
+    margin: 0 0 8px;
+    color: var(--ink);
+}
+
+.gazette-subtitle {
+    color: var(--sage-ink);
+    font-style: italic;
+    margin: 0 0 20px;
+}
+
+.gazette-rule {
+    height: 3px;
+    border-top: 1px solid var(--rose-dark);
+    border-bottom: 1px solid var(--sage-border);
+}
+
+.gazette-layout {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.25fr 1.5fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.letter-feature,
+.letter-card,
+.gazette-notices {
+    background: var(--paper);
+    border: 1px solid var(--paper-border);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 10px 24px rgba(77, 53, 42, 0.1);
+}
+
+.letter-feature {
+    border-top: 5px solid var(--rose);
+}
+
+.letter-category {
+    display: inline-block;
+    font: 700 0.68rem "DM Sans", sans-serif;
+    letter-spacing: 0.16em;
+    color: var(--rose-dark);
+    margin-bottom: 10px;
+}
+
+.letter-feature h2,
+.letter-card h2 {
+    font: 1.25rem "Special Elite", monospace;
+    margin: 0 0 12px;
+    color: var(--ink);
+}
+
+.feature-excerpt,
+.letter-card p {
+    color: #5f4b3e;
+    line-height: 1.75;
+    font-size: 0.94rem;
+    margin: 0 0 20px;
+}
+
+.letter-list {
+    display: grid;
+    gap: 18px;
+}
+
+.letter-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px dashed var(--sage-border);
+    font: 500 0.82rem "DM Sans", sans-serif;
+    color: var(--sage-ink);
+}
+
+.read-link {
+    background: #e7f0dc;
+    border: 1.5px solid var(--sage-border);
+    border-radius: 9px;
+    padding: 6px 13px;
+    font: 600 0.82rem "DM Sans", sans-serif;
+    color: var(--sage-ink);
+    transition: 0.2s;
+}
+
+.read-link:hover {
+    background: var(--rose-light);
+    border-color: var(--rose-dark);
+    color: #fffdf8;
+}
+
+.gazette-notices {
+    background: #eef4e5;
+    border: 2px solid var(--sage-border);
+}
+
+.gazette-notices h2 {
+    font: 600 1.2rem "Playfair Display", serif;
+    margin: 0 0 10px;
+    color: var(--sage-ink);
+}
+
+.gazette-notices p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--ink);
+}
+
+.notice-note {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--paper);
+    border-left: 4px solid var(--rose);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+
+/*  7. LETTER DIALOG POPUP */
+
+.letter-dialog {
+    width: min(540px, 92vw);
+    border: 3px solid var(--rose-dark);
+    border-radius: 20px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 30px;
+    box-shadow: 0 24px 50px rgba(77, 53, 42, 0.25);
+}
+
+.letter-dialog::backdrop {
+    background: rgba(83, 107, 92, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.dialog-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sage-border);
+    background: #e7f0dc;
+    color: var(--sage-ink);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.letter-dialog h2 {
+    font: 1.35rem "Special Elite", monospace;
+    margin: 0 0 14px;
+}
+
+#dialogLetterText {
+    line-height: 1.8;
+    color: #5f4b3e;
+    margin: 0 0 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--sage-border);
+}
+
+.letter-dialog label {
+    display: block;
+    font: 600 0.88rem "DM Sans", sans-serif;
+    margin-bottom: 8px;
+}
+
+.letter-dialog textarea {
+    width: 100%;
+    border-radius: 12px;
+    border: 1.5px solid var(--sage-border);
+    background: #fcfdf8;
+    padding: 12px;
+    margin-bottom: 14px;
+    resize: vertical;
+}
+
+
+@media (max-width: 900px) {
+  .gazette-layout { grid-template-columns: 1fr; }
+  .gazette-header .text-back { position: static; margin-bottom: 14px; }
+}
+.page-back { position: absolute; left: 0; top: 0; }
+@media (max-width: 900px) { .page-back { position: static; margin-bottom: 14px; } }
+.gazette-screen { display: flex; min-height: 100svh; width: 100%; position: relative; overflow-x: hidden; }
