@@ -1,30 +1,36 @@
+// screen navigation and typewriter helpers
 const screens = [...document.querySelectorAll('.screen')];
 
-// Typewriter soundeffects
+// typewriter sound (loops while typing, stops on finish/skip/leave)
 const typewriterAudio = document.getElementById('typewriterAudio');
 
+if (typewriterAudio) {
+    typewriterAudio.addEventListener('error', () => {
+        console.warn('typewriterAudio failed to load:', typewriterAudio.currentSrc || typewriterAudio.getAttribute('src'));
+    });
+}
+
 function startTypewriterSound() {
-    if (typewriterAudio && typewriterAudio.src) {
-        typewriterAudio.currentTime = 0;
-        typewriterAudio.play()
-            .catch(() => {});
-    }
+    if (!typewriterAudio) return;
+    const hasSrc = typewriterAudio.currentSrc || typewriterAudio.getAttribute('src');
+    if (!hasSrc) return;
+
+    typewriterAudio.loop = true;
+    typewriterAudio.volume = 0.35;
+    typewriterAudio.currentTime = 0;
+    typewriterAudio.play().catch(() => {});
 }
 
 function stopTypewriterSound() {
-    if (typewriterAudio) {
-        typewriterAudio.pause();
-        typewriterAudio.currentTime = 0;
-    }
+    if (!typewriterAudio) return;
+    typewriterAudio.pause();
+    typewriterAudio.currentTime = 0;
 }
 
-
-
-
 const lines = [
-    "Dear Stranger,",
-    "Somewhere between an unwritten thought and an unknown heart, a connection begins.",
-    "Leave your words here. You never know whose heart they might find."
+    'Dear Stranger,',
+    'Somewhere between an unwritten thought and an unknown heart, a connection begins.',
+    'Leave your words here. You never know whose heart they might find.'
 ];
 
 const lineEls = [
@@ -55,11 +61,8 @@ async function typeLetter() {
 
     for (let i = 0; i < lines.length; i++) {
         for (const ch of lines[i]) {
-
             if (skipTyping) break;
-
-            lineEls[i].textContent += ch;
-
+            if (lineEls[i]) lineEls[i].textContent += ch;
             await wait(/[.,]/.test(ch) ? 260 : 42);
         }
 
@@ -71,54 +74,66 @@ async function typeLetter() {
     }
 
     stopTypewriterSound();
-    step.hidden = false;
+    if (step) step.hidden = false;
 
     if (skipTypewriterButton) {
         skipTypewriterButton.hidden = true;
     }
 }
 
-
-
 if (skipTypewriterButton) {
     skipTypewriterButton.addEventListener('click', () => {
-
         skipTyping = true;
 
         lines.forEach((line, index) => {
-            lineEls[index].textContent = line;
+            if (lineEls[index]) lineEls[index].textContent = line;
         });
 
         stopTypewriterSound();
-
-        step.hidden = false;
-
+        if (step) step.hidden = false;
         skipTypewriterButton.hidden = true;
     });
 }
 
+// intro video and sound toggle
+const introVideo = document.getElementById('introVideo');
+const exploreButton = document.getElementById('exploreButton');
+const logoFallback = document.getElementById('logoFallback');
+// match the id in index.html
+const introSoundToggle = document.getElementById('soundToggleButton');
+const skipIntroButton = document.getElementById('skipIntroButton');
 
-// screen navigation
+function revealExploreButton() {
+    if (exploreButton) {
+        exploreButton.hidden = false;
+    }
+}
+
+function updateSoundLabel() {
+    if (!introSoundToggle || !introVideo) return;
+    const isMuted = introVideo.muted;
+    introSoundToggle.textContent = isMuted ? 'Sound Off' : 'Sound On';
+    introSoundToggle.setAttribute('aria-pressed', String(!isMuted));
+    introSoundToggle.setAttribute('aria-label', isMuted ? 'Turn sound on' : 'Turn sound off');
+}
+
 function showScreen(id) {
     if (id === 'logoScreen') {
-        // Reset intro video
         if (introVideo) {
             introVideo.pause();
             introVideo.currentTime = 0;
-            introVideo.muted = false;
+            introVideo.muted = true;
             introVideo.style.display = '';
-            introVideo.play().catch(() => {
-                introVideo.muted = true;
-                introVideo.play().catch(() => {});
-            });
+            updateSoundLabel();
+            introVideo.play().catch(() => {});
         }
 
         if (logoFallback) logoFallback.hidden = true;
         if (introSoundToggle) introSoundToggle.hidden = false;
         if (exploreButton) exploreButton.hidden = true;
 
-        lines.forEach((line, index) => {
-            lineEls[index].textContent = '';
+        lines.forEach((_, index) => {
+            if (lineEls[index]) lineEls[index].textContent = '';
         });
 
         started = false;
@@ -136,6 +151,8 @@ function showScreen(id) {
 
     if (id !== 'logoScreen' && introVideo) {
         introVideo.pause();
+        introVideo.muted = true;
+        updateSoundLabel();
     }
 
     if (id !== 'typewriterScreen') {
@@ -155,24 +172,6 @@ document.querySelectorAll('[data-go]').forEach(button => {
     });
 });
 
-
-const introVideo = document.getElementById('introVideo');
-const exploreButton = document.getElementById('exploreButton');
-const logoFallback = document.getElementById('logoFallback');
-const introSoundToggle = document.getElementById('introSoundToggle');
-const skipIntroButton = document.getElementById('skipIntroButton');
-
-function revealExploreButton() {
-    if (exploreButton) {
-        exploreButton.hidden = false;
-    }
-}
-
-function updateSoundLabel() {
-    if (!introSoundToggle || !introVideo) return;
-    introSoundToggle.textContent = introVideo.muted ? '🔇 Tap for sound' : '🔊 Sound on';
-}
-
 if (introVideo) {
     introVideo.addEventListener('ended', revealExploreButton);
 
@@ -183,24 +182,18 @@ if (introVideo) {
         revealExploreButton();
     });
 
-    introVideo.muted = false;
-    introVideo.play()
-        .then(() => {
-            updateSoundLabel();
-        })
-        .catch(() => {
-            introVideo.muted = true;
-            updateSoundLabel();
-            introVideo.play().catch(() => {
-                revealExploreButton();
-            });
-        });
+    // start muted so autoplay works in most browsers, then let user toggle sound
+    introVideo.muted = true;
+    updateSoundLabel();
+    introVideo.play().catch(() => {
+        revealExploreButton();
+    });
 
     if (introSoundToggle) {
         introSoundToggle.addEventListener('click', () => {
             introVideo.muted = !introVideo.muted;
-            if (introVideo.paused) {
-                introVideo.play();
+            if (!introVideo.muted && introVideo.paused) {
+                introVideo.play().catch(() => {});
             }
             updateSoundLabel();
         });
@@ -209,83 +202,108 @@ if (introVideo) {
     revealExploreButton();
 }
 
-
 if (skipIntroButton) {
     skipIntroButton.addEventListener('click', () => {
-
         if (introVideo) {
             introVideo.pause();
             introVideo.currentTime = 0;
+            introVideo.muted = true;
+            updateSoundLabel();
         }
-
         showScreen('typewriterScreen');
     });
 }
 
-
+// auth tabs and forms
 const loginTab = document.getElementById('loginTab');
 const signupTab = document.getElementById('signupTab');
-
 const loginForm = document.getElementById('loginForm');
 const signupForm = document.getElementById('signupForm');
 
 function authTab(login) {
-    loginTab.classList.toggle('active', login);
-    signupTab.classList.toggle('active', !login);
-
-    loginForm.hidden = !login;
-    signupForm.hidden = login;
+    if (loginTab) {
+        loginTab.classList.toggle('active', login);
+        loginTab.setAttribute('aria-selected', String(login));
+    }
+    if (signupTab) {
+        signupTab.classList.toggle('active', !login);
+        signupTab.setAttribute('aria-selected', String(!login));
+    }
+    if (loginForm) loginForm.hidden = !login;
+    if (signupForm) signupForm.hidden = login;
 }
 
-loginTab.addEventListener('click', () => {
-    authTab(true);
-});
-
-signupTab.addEventListener('click', () => {
-    authTab(false);
-});
-
+if (loginTab) loginTab.addEventListener('click', () => authTab(true));
+if (signupTab) signupTab.addEventListener('click', () => authTab(false));
 
 document.querySelectorAll('[data-toggle-password]').forEach(button => {
     button.addEventListener('click', () => {
         const input = document.getElementById(button.dataset.togglePassword);
-
+        if (!input) return;
         input.type = input.type === 'password' ? 'text' : 'password';
         button.textContent = input.type === 'password' ? 'Show' : 'Hide';
     });
 });
 
+if (loginForm) {
+    loginForm.addEventListener('submit', event => {
+        event.preventDefault();
+        window.location.href = 'landing_page/desk.html';
+    });
+}
 
-loginForm.addEventListener('submit', event => {
-    event.preventDefault();
-    // Temporary: no backend yet, so any valid login opens the writer's desk.
-    // Replace here with a redirect after a successful authentication response.
-    window.location.href = 'landing_page/desk.html';
-});
+if (signupForm) {
+    signupForm.addEventListener('submit', event => {
+        event.preventDefault();
 
-signupForm.addEventListener('submit', event => {
-    event.preventDefault();
+        const msg = document.getElementById('signupMessage');
+        const password = document.getElementById('signupPassword')?.value ?? '';
+        const confirmPassword = document.getElementById('confirmPassword')?.value ?? '';
 
-    const msg = document.getElementById('signupMessage');
-    const password = document.getElementById('signupPassword').value;
-    const confirmPassword = document.getElementById('confirmPassword').value;
+        if (password !== confirmPassword) {
+            if (msg) msg.textContent = "! That password doesn't match. Try again.";
+            return;
+        }
 
-    if (password !== confirmPassword) {
-        msg.textContent = 'Those passwords do not match. Please try again.';
-        return;
-    }
+        if (msg) msg.textContent = '';
+        window.location.href = 'landing_page/desk.html';
+    });
+}
 
-    // Temporary: no backend yet, so a valid signup opens the writer's desk.
-    window.location.href = 'landing_page/desk.html';
-});
+const forgotPassword = document.getElementById('forgotPassword');
+if (forgotPassword) {
+    forgotPassword.addEventListener('click', () => {
+        const loginMessage = document.getElementById('loginMessage');
+        if (loginMessage) {
+            loginMessage.textContent =
+                'Password reset will be available once email authentication is connected.';
+        }
+    });
+}
 
-document.getElementById('forgotPassword').addEventListener('click', () => {
-    document.getElementById('loginMessage').textContent =
-        'Password reset will be available once email authentication is connected.';
-});
+// letter dialog controls
+const letterDialog = document.getElementById('letterDialog');
+const closeDialog = document.getElementById('closeDialog');
+const replyForm = document.getElementById('replyForm');
 
+if (closeDialog && letterDialog) {
+    closeDialog.addEventListener('click', () => letterDialog.close());
+}
 
+if (replyForm) {
+    replyForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const replyInput = document.getElementById('replyInput');
+        const replyMessage = document.getElementById('replyMessage');
+        if (replyMessage) {
+            replyMessage.textContent = 'Reply added locally as RESPONDER.';
+        }
+        if (replyInput) replyInput.value = '';
+    });
+}
 
-if (window.location.hash === '#chooseScreen') {
-    showScreen('chooseScreen');
+const allowedHashScreens = new Set(['logoScreen', 'typewriterScreen', 'chooseScreen', 'writerAuthScreen']);
+const hashScreen = window.location.hash.replace(/^#/, '');
+if (allowedHashScreens.has(hashScreen)) {
+    showScreen(hashScreen);
 }

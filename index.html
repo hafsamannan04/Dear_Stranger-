@@ -1,472 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#dce5c9">
-
-    <title>Dear Stranger</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12100e" />
+  <title>Dear Stranger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
 
-    <main>
+  <!-- 1. INTRO VIDEO SCREEN -->
+  <section id="logoScreen" class="screen logo-screen active" aria-label="Dear Stranger welcome">
+    <div class="logo-art">
+      <video id="introVideo" class="intro-video" playsinline autoplay muted preload="auto">
+        <source src="intro.mp4" type="video/mp4" />
+      </video>
 
-        <!-- Intro screen -->
+      <div id="logoFallback" class="logo-fallback" hidden>
+        <svg class="brand-feather-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+          <line x1="16" y1="8" x2="2" y2="22"></line>
+          <line x1="17.5" y1="15" x2="9" y2="15"></line>
+        </svg>
+        <h1>Dear Stranger</h1>
+        <p>A place for words and kindness</p>
+      </div>
+    </div>
 
-        <section class="screen logo-screen active" id="logoScreen">
+    <!-- sound toggle for intro.mp4 (starts muted so autoplay works) -->
+    <button
+      id="soundToggleButton"
+      class="sound-toggle"
+      type="button"
+      aria-label="Turn sound on"
+      aria-pressed="false"
+    >
+      Sound Off
+    </button>
 
-            <div class="logo-art">
+    <button id="skipIntroButton" class="skip-button" type="button">
+      Skip intro →
+    </button>
 
-                <video id="introVideo" class="intro-video" src="intro.mp4" autoplay playsinline preload="auto"></video>
+    <button id="exploreButton" class="primary-button explore-button" type="button" data-go="typewriterScreen" hidden>
+      Explore →
+    </button>
+  </section>
 
-                <div class="logo-fallback" id="logoFallback" hidden>
-                    <span>❧</span>
-                    <h1>Dear Stranger</h1>
-                    <p>A place for words and kindness</p>
-                </div>
+  <!-- 2. TYPEWRITER LETTER SCREEN -->
+  <section id="typewriterScreen" class="screen typewriter-screen" aria-label="Opening letter">
+    <button id="skipTypewriterButton" class="skip-typewriter-button" type="button" hidden>
+      Skip typing →
+    </button>
 
-            </div>
+    <!-- typewriter sound track (.wav) -->
+    <audio id="typewriterAudio" preload="auto" loop>
+      <source src="typewriting.wav" type="audio/wav" />
+    </audio>
 
-            <button class="sound-toggle" id="introSoundToggle" type="button" aria-label="Toggle video sound">
-                🔇 Tap for sound
+    <span class="flower flower-left" aria-hidden="true">✦</span>
+    <span class="flower flower-right" aria-hidden="true">✦</span>
+    <span class="flower flower-small-left" aria-hidden="true">·</span>
+    <span class="flower flower-small-right" aria-hidden="true">·</span>
+
+    <div class="typewriter-stage">
+      <div class="paper-sheet">
+        <div class="paper-copy">
+          <p id="line1"></p>
+          <p id="line2"></p>
+          <p id="line3"></p>
+          <div class="paper-cta">
+            <button id="stepInsideButton" class="primary-button step-button" type="button" data-go="chooseScreen" hidden>
+              Step inside →
             </button>
-
-            <button class="skip-button" id="skipIntroButton" type="button">
-                Skip Intro →
-            </button>
-
-            <button class="primary-button explore-button" id="exploreButton" data-go="typewriterScreen" hidden>
-                Explore <span>→</span>
-            </button>
-
-        </section>
-
-
-        <!-- 2. Typewriter intro screen -->
-
-        <section class="screen typewriter-screen" id="typewriterScreen">
-            <button class="skip-typewriter-button" id="skipTypewriterButton" type="button">
-                Skip Animation →
-            </button>
-
-            <span class="flower flower-left">✿</span>
-            <span class="flower flower-right">✿</span>
-            <span class="flower flower-small-left">✿</span>
-            <span class="flower flower-small-right">✿</span>
-
-            <audio id="typewriterAudio" src="typewriter.mp3" loop preload="auto"></audio>
-
-            <div class="typewriter-stage">
-
-                <!-- Paper -->
-
-                <div class="paper-sheet">
-
-                    <div class="paper-copy" aria-live="polite">
-
-                        <p id="line1"></p>
-
-                        <p id="line2"></p>
-
-                        <p id="line3"></p>
-
-                        <div class="paper-cta">
-                            <button class="primary-button step-button" id="stepInsideButton" data-go="chooseScreen"
-                                hidden>
-                                Step Inside <span>→</span>
-                            </button>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Typewriter -->
-
-                <div class="typewriter" id="typewriter">
-
-                    <div class="roller">
-
-                        <i class="roller-end left"></i>
-                        <i class="roller-end right"></i>
-
-                    </div>
-
-                    <div class="machine-label">
-                        D E A R &nbsp; S T R A N G E R
-                    </div>
-
-                    <div class="keyboard">
-
-                        <div class="key-row">
-                            <span>1</span>
-                            <span>2</span>
-                            <span>3</span>
-                            <span>4</span>
-                            <span>5</span>
-                            <span>6</span>
-                            <span>7</span>
-                            <span>8</span>
-                            <span>9</span>
-                            <span>0</span>
-                        </div>
-
-                        <div class="key-row">
-                            <span>Q</span>
-                            <span>W</span>
-                            <span>E</span>
-                            <span>R</span>
-                            <span>T</span>
-                            <span>Y</span>
-                            <span>U</span>
-                            <span>I</span>
-                            <span>O</span>
-                            <span>P</span>
-                        </div>
-
-                        <div class="key-row">
-                            <span>A</span>
-                            <span>S</span>
-                            <span>D</span>
-                            <span>F</span>
-                            <span>G</span>
-                            <span>H</span>
-                            <span>J</span>
-                            <span>K</span>
-                            <span>L</span>
-                        </div>
-
-                        <div class="key-row last-row">
-                            <span>Z</span>
-                            <span>X</span>
-                            <span>C</span>
-                            <span>V</span>
-                            <span>B</span>
-                            <span>N</span>
-                            <span>M</span>
-                        </div>
-
-                    </div>
-
-                    <div class="space-bar"></div>
-
-                    <div class="machine-foot"></div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- 3. Home screen -->
-
-        <section class="screen choose-screen" id="chooseScreen">
-
-            <span class="flower flower-left">✿</span>
-            <span class="flower flower-right">✿</span>
-
-            <!-- Top Navigation Bar with Dear Stranger on the left -->
-            <nav class="top-navbar">
-                <div class="nav-brand">
-                    <button class="brand-wordmark" data-go="typewriterScreen">
-                        ❧ Dear Stranger
-                    </button>
-                    <p>A PLACE FOR WORDS AND KINDNESS</p>
-                </div>
-            </nav>
-<nav class="enter-navbar">
-    <button type="button" data-go="logoScreen">Intro</button>
-</nav>
-
-            <div class="choose-content">
-
-                <p class="eyebrow">
-                    A LITTLE SPACE FOR EVERY HEART
-                </p>
-
-                <h1>How would you like to enter?</h1>
-
-                <p class="choose-intro">
-                    Every heart has something to say.
-                    Every stranger has kindness to give.
-                </p>
-
-
-                <div class="role-grid">
-
-                    <!-- Writer card -->
-
-                    <article class="role-card">
-
-                        <span class="role-icon">✒</span>
-
-                        <h2>I'm a Writer</h2>
-
-                        <p>
-                            I have something on my heart.
-                            I want to write my feelings, keep them private
-                            or share them with the world.
-                        </p>
-
-                        <button class="primary-button" data-go="writerAuthScreen">
-                            Continue as Writer
-                        </button>
-
-                        <small>Sign up or log in required</small>
-
-                    </article>
-
-
-                    <!-- Reader card -->
-
-                    <article class="role-card">
-
-                        <span class="role-icon">♧</span>
-
-                        <h2>I'm a Reader</h2>
-
-                        <p>
-                            I want to read someone's letter,
-                            understand their feelings and leave
-                            a little kindness behind.
-                        </p>
-
-                        <a class="outline-button page-link" href="landing_page/gazette.html">Enter as Reader</a>
-
-                        <small>No account needed</small>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-
-            <footer class="page-footer">
-
-                <span>Be kind. Be gentle. Someone is reading.</span>
-
-                <div>
-                    <a class="footer-link-btn" href="landing_page/guidelines.html">Guidelines</a>
-                </div>
-
-            </footer>
-
-        </section>
-
-
-
-        <section class="screen auth-screen" id="writerAuthScreen">
-
-
-
-            <div class="auth-quote-panel">
-
-                <button class="text-back light-back" data-go="chooseScreen">
-                    ← Back
-                </button>
-
-                <div class="envelope-mark">
-                    ✉
-                </div>
-
-                <p class="auth-quote">
-                    “Write as if no one is watching.
-                    <br>
-                    Share as if someone needs it.”
-                </p>
-
-                <span class="auth-panel-caption">
-                    YOUR WORDS HAVE A PLACE HERE
-                </span>
-
-            </div>
-
-
-
-            <div class="auth-main">
-
-                <div class="auth-card">
-
-
-
-                    <div class="auth-tabs">
-
-                        <button class="auth-tab active" id="loginTab" type="button">
-                            Log in
-                        </button>
-
-                        <button class="auth-tab" id="signupTab" type="button">
-                            Create account
-                        </button>
-
-                    </div>
-
-
-                    <!-- Login Form -->
-
-                    <form id="loginForm" class="auth-form">
-
-                        <label for="loginEmail">Email</label>
-
-                        <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
-
-
-                        <label for="loginPassword">Password</label>
-
-                        <div class="password-wrap">
-
-                            <input id="loginPassword" type="password" placeholder="Enter your password"
-                                autocomplete="current-password" required>
-
-                            <button class="show-password" type="button" data-toggle-password="loginPassword">
-                                Show
-                            </button>
-
-                        </div>
-
-
-                        <label class="remember-row">
-
-                            <input type="checkbox">
-
-                            Keep me signed in on this device
-
-                        </label>
-
-
-                        <button class="primary-button auth-submit" type="submit">
-                            Open my desk
-                        </button>
-
-
-                        <button class="forgot-link" type="button" id="forgotPassword">
-                            Forgot your password?
-                        </button>
-
-                        <p class="form-message" id="loginMessage" aria-live="polite"></p>
-
-                    </form>
-
-
-                    <!-- Signup Form-->
-
-                    <form id="signupForm" class="auth-form" hidden>
-
-                        <label for="penName">Pen name</label>
-
-                        <input id="penName" type="text" placeholder="The name readers will see" required>
-
-
-                        <label for="signupEmail">Email</label>
-
-                        <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email"
-                            required>
-
-
-                        <label for="signupPassword">Password</label>
-
-                        <div class="password-wrap">
-
-                            <input id="signupPassword" type="password" placeholder="At least 8 characters" minlength="8"
-                                required>
-
-                            <button class="show-password" type="button" data-toggle-password="signupPassword">
-                                Show
-                            </button>
-
-                        </div>
-
-
-                        <label for="confirmPassword">
-                            Confirm password
-                        </label>
-
-                        <input id="confirmPassword" type="password" placeholder="Type your password again" minlength="8"
-                            required>
-
-
-                        <label class="remember-row">
-
-                            <input id="publicLettersConsent" type="checkbox" required>
-
-                            I understand that letters I share publicly
-                            may be reviewed first.
-
-                        </label>
-
-
-                        <button class="primary-button auth-submit" type="submit">
-                            Create my desk
-                        </button>
-
-
-                        <p class="form-message" id="signupMessage" aria-live="polite"></p>
-
-                    </form>
-
-                </div>
-
-
-                <p class="privacy-line">
-                    ♙ &nbsp; Your diary is private. Only you can read it.
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <dialog class="letter-dialog" id="letterDialog">
-
-            <button class="dialog-close" type="button">
-                ×
-            </button>
-
-            <p class="letter-category">
-                A LETTER FROM A WRITER
-            </p>
-
-            <h2>Dear Stranger,</h2>
-
-            <p id="dialogLetterText"></p>
-
-
-            <label for="replyText">
-                Leave a kind reply
-            </label>
-
-            <textarea id="replyText" rows="4" placeholder="Write something gentle..."></textarea>
-
-
-            <button class="primary-button" id="sendReply" type="button">
-                Send kindness
-            </button>
-
-            <p class="form-message" id="replyMessage"></p>
-
-        </dialog>
-
+          </div>
+        </div>
+      </div>
+
+      <div class="typewriter" aria-hidden="true">
+        <div class="roller">
+          <span class="roller-end left"></span>
+          <span class="roller-end right"></span>
+        </div>
+        <div class="machine-label">DEAR STRANGER · NO. 01</div>
+        <div class="keyboard">
+          <div class="key-row">
+            <span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span>
+          </div>
+          <div class="key-row">
+            <span>A</span><span>S</span><span>D</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span>
+          </div>
+          <div class="key-row last-row">
+            <span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span>
+          </div>
+          <div class="space-bar"></div>
+        </div>
+        <div class="machine-foot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CHOOSE ROLE / HOME SCREEN -->
+  <section id="chooseScreen" class="screen choose-screen" aria-label="Choose how to enter">
+    <div class="postmark postmark-top" aria-hidden="true"><span>POSTED</span></div>
+    <div class="postmark postmark-bottom" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="top-navbar">
+        <div class="nav-brand">
+          <button class="brand-wordmark" type="button" data-go="logoScreen">
+            <svg class="brand-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+              <line x1="16" y1="8" x2="2" y2="22"></line>
+              <line x1="17.5" y1="15" x2="9" y2="15"></line>
+            </svg>
+            <span>Dear Stranger</span>
+          </button>
+          <p>A PLACE FOR WORDS AND KINDNESS</p>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link-btn" href="landing_page/gazette.html">The Gazette</a>
+          <a class="nav-link-btn" href="landing_page/how-it-works.html">How it works</a>
+          <a class="nav-link-btn" href="landing_page/guidelines.html">Guidelines</a>
+          <button class="nav-link-btn" type="button" data-go="writerAuthScreen">Writer Sign In</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="choose-content">
+      <p class="eyebrow">ANONYMOUS LETTERS &amp; KINDNESS</p>
+      <h1>How would you like to enter?</h1>
+      <p class="choose-intro">
+        Every letter is shared anonymously. Readers can read approved letters and leave gentle replies.
+      </p>
+
+      <div class="role-grid">
+        <article class="role-card">
+          <div class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </div>
+          <h2>Writer</h2>
+          <p>
+            Keep a private diary for your own eyes, or send an anonymous letter to the Gazette and receive replies in your inbox.
+          </p>
+          <button class="primary-button" type="button" data-go="writerAuthScreen">
+            Continue as Writer
+          </button>
+          <small>Requires account · Private diary stays yours</small>
+        </article>
+
+        <article class="role-card">
+          <div class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <h2>Reader</h2>
+          <p>
+            Browse approved letters from strangers and leave a kind reply. Every reply is posted anonymously as RESPONDER.
+          </p>
+          <a class="outline-button page-link" href="landing_page/gazette.html">
+            Enter as Reader
+          </a>
+          <small>No account needed · Moderated letters</small>
+        </article>
+      </div>
+
+      <div class="trust-strip" aria-label="Safety promises">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>Letters are reviewed before publishing</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Private diary entries stay private</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span>Replies are always anonymous</span>
+        </div>
+      </div>
     </main>
 
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <svg class="brand-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+              <line x1="16" y1="8" x2="2" y2="22"></line>
+              <line x1="17.5" y1="15" x2="9" y2="15"></line>
+            </svg>
+            <span>Dear Stranger</span>
+          </div>
+          <p class="footer-tagline">Be kind. Be gentle. Someone is reading.</p>
+          <div class="social-links" aria-label="Social media">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X">X</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+          </div>
+        </div>
 
-    
-    <script src="script.js"></script>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="landing_page/gazette.html">The Gazette</a></li>
+            <li><a href="landing_page/how-it-works.html">How it works</a></li>
+            <li><a href="landing_page/guidelines.html">Guidelines</a></li>
+            <li><button class="footer-text-btn" type="button" data-go="writerAuthScreen">Writer Sign In</button></li>
+          </ul>
+        </div>
 
+        <div class="footer-col">
+          <h4>Safety &amp; Reports</h4>
+          <p class="footer-note">Flag harmful posts or reach our team:</p>
+          <a class="footer-email" href="mailto:report@dearstranger.org">report@dearstranger.org</a>
+          <p class="footer-note"><a href="landing_page/moderator.html" class="footer-email">Moderator queue</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Emergency Support</h4>
+          <p class="footer-note">Not an emergency service. In crisis, call:</p>
+          <div class="emergency-numbers">
+            <a href="tel:999"><strong>999</strong> Police (UAE)</a>
+            <a href="tel:998"><strong>998</strong> Ambulance (UAE)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Dear Stranger</span>
+        <div class="footer-bottom-links">
+          <a href="landing_page/guidelines.html">Guidelines</a>
+          <a href="landing_page/settings.html">Settings</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- 4. WRITER AUTH SCREEN -->
+  <section id="writerAuthScreen" class="screen auth-screen" aria-label="Writer sign in">
+    <aside class="auth-quote-panel">
+      <button class="outline-button text-back light-back" type="button" data-go="chooseScreen">
+        ← Back
+      </button>
+
+      <svg class="envelope-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+      </svg>
+
+      <blockquote class="auth-quote">
+        “Write as if no one is watching. Share as if someone needs it.”
+      </blockquote>
+      <p class="auth-panel-caption">WRITER'S DESK · ANONYMOUS BY DEFAULT</p>
+    </aside>
+
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button id="loginTab" class="auth-tab active" type="button" role="tab" aria-selected="true">
+            Log in
+          </button>
+          <button id="signupTab" class="auth-tab" type="button" role="tab" aria-selected="false">
+            Create account
+          </button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="iman@example.com" required />
+
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <button class="show-password" type="button" data-toggle-password="loginPassword">Show</button>
+          </div>
+
+          <label class="remember-row">
+            <input type="checkbox" id="rememberDevice" />
+            <span>Keep me signed in on this device</span>
+          </label>
+
+          <button class="primary-button auth-submit" type="submit">Open my desk</button>
+          <button id="forgotPassword" class="forgot-link" type="button">Forgot your password?</button>
+          <p id="loginMessage" class="form-message" role="alert" aria-live="polite"></p>
+        </form>
+
+        <form id="signupForm" class="auth-form" hidden>
+          <label for="penName">Pen name</label>
+          <input id="penName" type="text" placeholder="Only you see this. Readers never will." />
+
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+
+          <label for="signupPassword">Password</label>
+          <div class="password-wrap">
+            <input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" required />
+            <button class="show-password" type="button" data-toggle-password="signupPassword">Show</button>
+          </div>
+
+          <label for="confirmPassword">Confirm password</label>
+          <div class="password-wrap">
+            <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat password" required />
+            <button class="show-password" type="button" data-toggle-password="confirmPassword">Show</button>
+          </div>
+
+          <label class="remember-row">
+            <input type="checkbox" id="reviewAck" required />
+            <span>I understand that letters I share publicly are reviewed first.</span>
+          </label>
+
+          <button class="primary-button auth-submit" type="submit">Create my desk</button>
+          <p id="signupMessage" class="form-message" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <p class="privacy-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Your diary is private. Only you can read it.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. LETTER DIALOG POPUP -->
+  <dialog id="letterDialog" class="letter-dialog">
+    <button id="closeDialog" class="dialog-close" type="button" aria-label="Close letter">×</button>
+    <span class="letter-category">APPROVED LETTER</span>
+    <h2 id="dialogTitle">Dear Stranger,</h2>
+    <p id="dialogLetterText"></p>
+
+    <form id="replyForm">
+      <label for="replyInput">Leave a kind reply (posted as RESPONDER)</label>
+      <textarea id="replyInput" rows="4" placeholder="Write something gentle..." required></textarea>
+      <button class="primary-button" type="submit">Send kindness</button>
+      <p id="replyMessage" class="form-message" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
-
 </html>
