@@ -33,7 +33,6 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    flex-wrap: wrap;
     padding: 18px 6%;
     background: rgba(255, 250, 245, 0.95);
     border-bottom: 3px solid var(--accent);
@@ -41,12 +40,6 @@ body {
     top: 0;
     z-index: 20;
     font-family: "DM Sans", sans-serif;
-}
-
-.brand-wrap {
-    display: flex;
-    align-items: center;
-    gap: 14px;
 }
 
 .brand-wordmark {
@@ -64,13 +57,6 @@ body {
     width: 20px;
     height: 20px;
     color: var(--accent);
-}
-
-.role-badge {
-    padding-left: 14px;
-    border-left: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.88rem;
 }
 
 .desk-nav {
