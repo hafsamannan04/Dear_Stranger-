@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12100e">
+  <title>Moderator — Dear Stranger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="moderator.css">
+</head>
+<body>
+    <header class="site-header">
+    <a class="brand-wordmark" href="../index.html#chooseScreen">
+      <svg class="brand-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+        <line x1="16" y1="8" x2="2" y2="22"></line>
+        <line x1="17.5" y1="15" x2="9" y2="15"></line>
+      </svg>
+      <span>Dear Stranger</span>
+    </a>
+
+    <nav class="desk-nav" aria-label="Desk navigation">
+      <a href="desk.html">Desk</a>
+      <a href="diary.html">Diary</a>
+      <a href="desk.html#writeSection">Write</a>
+      <a href="published.html">Published</a>
+      <a href="inbox.html">Inbox</a>
+      <a href="settings.html">Settings</a>
+      <a class="active" href="moderator.html">Moderator</a>
+    </nav>
+
+    <a class="logout" href="../index.html#chooseScreen">Log out</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Letters waiting for review</h1>
+      <p id="pendingCount">0 letters pending</p>
+    </section>
+
+    <div class="mod-layout">
+      <section class="queue" id="queue"></section>
+
+      <aside class="guidelines-box">
+        <h2>Review guidelines</h2>
+        <ul>
+          <li>No names or personal details</li>
+          <li>No hate or harmful content</li>
+          <li>Written with honesty</li>
+          <li>Safe for readers</li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">Dear Stranger</div>
+          <p class="footer-note">Be kind. Be gentle. Someone is reading.</p>
+          <div class="social-links" aria-label="Social media">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X">X</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Safety &amp; Reports</h4>
+          <p class="footer-note">Flag harmful posts or reach our team:</p>
+          <a class="footer-email" href="mailto:report@dearstranger.org">report@dearstranger.org</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Emergency Support</h4>
+          <p class="footer-note">Not an emergency service. In crisis, call:</p>
+          <div class="emergency-links">
+            <a href="tel:999"><strong>999</strong> Police (UAE)</a>
+            <a href="tel:998"><strong>998</strong> Ambulance (UAE)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Dear Stranger</span>
+        <a href="guidelines.html">Guidelines</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="moderator.js"></script>
+</body>
+</html>
