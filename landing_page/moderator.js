@@ -55,6 +55,8 @@ async function renderQueue() {
 
         // optional dropdown for rejection reason
         const select = document.createElement("select");
+        select.id = `reason-${letter.id}`;
+        select.name = `reason-${letter.id}`;
         select.setAttribute("aria-label", "Reason (optional)");
         [
             ["", "Reason (optional)"],
