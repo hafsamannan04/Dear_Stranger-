@@ -59,6 +59,14 @@ body {
     color: var(--accent);
 }
 
+.brand-sub {
+    margin: 2px 0 0;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    font-family: "DM Sans", sans-serif;
+}
+
 .desk-nav {
     display: flex;
     align-items: center;
