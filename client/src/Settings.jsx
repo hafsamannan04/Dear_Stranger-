@@ -363,10 +363,6 @@ export default function Settings({ onGo }) {
                     Delete account
                   </button>
 
-                  <p className="status-msg">
-                    Account deletion is not currently available.
-                  </p>
-
                 </section>
               )}
 

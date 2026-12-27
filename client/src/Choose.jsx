@@ -36,7 +36,7 @@ export default function Choose({ onGo }) {
       </header>
 
       <main className="choose-content">
-        <p className="eyebrow">ANONYMOUS LETTERS &amp; KINDNESS</p>
+        <p className="pre-title">ANONYMOUS LETTERS &amp; KINDNESS</p>
         <h1>How would you like to enter?</h1>
 
         <p className="choose-intro">

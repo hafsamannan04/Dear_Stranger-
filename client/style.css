@@ -67,7 +67,7 @@ button {
 }
 
 
-/* ========== 1. Intro video screen ========== */
+/*  Intro video screen */
 
 .logo-screen {
     background: #1c1210;
@@ -152,7 +152,7 @@ button {
 }
 
 
-/* ========== Buttons ========== */
+/* Buttons */
 
 .primary-button,
 .outline-button {
@@ -237,7 +237,7 @@ button {
 }
 
 
-/* ========== 2. Typewriter screen ========== */
+/* Typewriter intro screen */
 
 .typewriter-screen {
     background:
@@ -263,35 +263,6 @@ button {
     transition: 0.2s ease;
 }
 
-.flower {
-    position: absolute;
-    color: rgba(155, 27, 63, 0.35);
-    z-index: 1;
-    pointer-events: none;
-    font-size: 34px;
-}
-
-.flower-left {
-    left: 5%;
-    top: 39%;
-}
-
-.flower-right {
-    right: 5%;
-    top: 32%;
-}
-
-.flower-small-left {
-    left: 10%;
-    bottom: 15%;
-    font-size: 22px;
-}
-
-.flower-small-right {
-    right: 11%;
-    bottom: 20%;
-    font-size: 23px;
-}
 
 .typewriter-stage {
     width: min(1040px, 96vw);
@@ -449,7 +420,7 @@ button {
 }
 
 
-/* ========== 3. Choose / Home screen ========== */
+/* Choose / Home screen  */
 
 .choose-screen {
     background:
@@ -572,7 +543,7 @@ button {
     z-index: 2;
 }
 
-.eyebrow {
+.pre-title {
     font: 700 0.72rem "DM Sans", sans-serif;
     letter-spacing: 0.22em;
     color: var(--accent);
@@ -682,7 +653,7 @@ button {
 }
 
 
-/* ========== Footer ========== */
+/*  Footer  */
 
 .site-footer {
     max-width: 1180px;
@@ -830,7 +801,7 @@ button {
 }
 
 
-/* ========== 4. Writer Auth screen ========== */
+/*  Writer Auth screen */
 
 .auth-screen {
     background: var(--bg);
@@ -1036,7 +1007,7 @@ button {
 }
 
 
-/* ========== 5. Letter popup ========== */
+/* Letter popup  */
 
 .letter-dialog {
     width: min(540px, 92vw);
@@ -1111,7 +1082,7 @@ button {
 }
 
 
-/* ========== Mobile screens ========== */
+/*  Mobile screen*/
 
 @media (max-width: 900px) {
     .auth-screen {
@@ -1135,8 +1106,9 @@ button {
     }
 }
 
-/* Ui elemnets added  */
+/* Ui elemnets added to frontend  */
 
+/* mini typewriter -  login page */
 .mini-typewriter {
   --blue: #8b5cf6;
   --blue-dark: #fdba74;
@@ -1382,6 +1354,8 @@ button {
   }
 }
 
+/* envelope with card -  desk page */
+
 .card {
   min-width: 0;
   display: flex;
@@ -1542,7 +1516,7 @@ button {
   transform: translate(-50%, -50%) scale(0.4) rotate(180deg);
 }
 
-/* Whole-letter wavy parchment card */
+/* Whole-letter parchment card  - write page */
 .paper.parchment-sheet {
   position: relative;
   background: transparent;
@@ -1590,4 +1564,353 @@ button {
   width: 0;
   height: 0;
   pointer-events: none;
+}
+
+
+/*  priting press - the gazette */
+
+.press {
+  background: transparent;
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  font-size: 8px;
+  color: #a3163a;
+  font-family: serif;
+  line-height: 1.5;
+  border-radius: 20px;
+}
+
+.press .sheet {
+  overflow: hidden;
+}
+
+.press .sheet,
+.press .sheet:before,
+.press .roll {
+  position: absolute;
+}
+
+.press .sheet,
+.press .roll {
+  top: 50%;
+  left: 50%;
+}
+
+.press .sheet {
+  width: 4em;
+  height: 6em;
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg);
+}
+
+.press .sheet:before {
+  animation: gazettePrint 0.5s ease-in-out infinite;
+
+  background:
+    linear-gradient(
+      #0000 5.2em,
+      currentColor 5.2em 5.3em,
+      #0000 5.3em 5.5em
+    ) 0.4em 0 / 3.2em 6em,
+
+    linear-gradient(
+      #0000 5.5em,
+      currentColor 5.5em 5.7em,
+      #0000 5.7em
+    ) 0.6em 0 / 2.8em 6em,
+
+    linear-gradient(
+      90deg,
+      #ead1ce 0.4em,
+      #0000 0.4em 1.9em,
+      #ead1ce 1.9em 2.1em,
+      #0000 2.1em 3.6em,
+      #ead1ce 3.6em
+    ) 0 0 / 4em 6em,
+
+    repeating-linear-gradient(
+      #ead1ce 0 0.4em,
+      #0000 0.4em 5em,
+      #ead1ce 5em 6em,
+      #0000 6em
+    ) 0 0 / 4em 6em,
+
+    linear-gradient(
+      #0000 3.4em,
+      currentColor 3.4em
+    ) 100% 0 / 50% 6em,
+
+    repeating-linear-gradient(
+      currentColor 0 0.2em,
+      #fff7f0 0.2em 0.4em
+    ) 0 0 / 4em 6em;
+
+  background-repeat: repeat-y;
+  color: #a3163a;
+  content: "";
+  display: block;
+  top: -6em;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 6em);
+}
+
+.press .sheet:nth-child(1):before,
+.press .sheet:nth-child(5):before {
+  color: #d7a6a9;
+}
+
+.press .sheet:nth-child(n + 7):nth-child(-n + 9) {
+  height: 0.4em;
+}
+
+.press .sheet:nth-child(1) {
+  height: 42em;
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(-17.4em, 9.4em)
+    rotateX(-90deg);
+}
+
+.press .sheet:nth-child(3) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(-2.5em, -2.5em);
+}
+
+.press .sheet:nth-child(5) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(-0.5em, -0.7em)
+    rotateX(-75deg);
+}
+
+.press .sheet:nth-child(7) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(1.7em, -1.85em)
+    rotateX(-15deg);
+}
+
+.press .sheet:nth-child(7):before {
+  background-position-y: 5.2em;
+}
+
+.press .sheet:nth-child(8) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(1.7em, -1.5em)
+    rotateX(15deg);
+}
+
+.press .sheet:nth-child(8):before {
+  background-position-y: 4.8em;
+}
+
+.press .sheet:nth-child(9) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(1.6em, -1.05em)
+    rotateX(45deg);
+}
+
+.press .sheet:nth-child(9):before {
+  background-position-y: 4.4em;
+}
+
+.press .sheet:nth-child(10):before,
+.press .sheet:nth-child(11):before {
+  background-position-y: 4em;
+}
+
+.press .sheet:nth-child(10) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(-0.5em, 1.95em)
+    rotateX(75deg);
+}
+
+.press .sheet:nth-child(11) {
+  height: 29em;
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(-2.5em, 19.25em);
+}
+
+/* Printing rollers */
+
+.press .roll {
+  background-color: #8f1535;
+
+  background-image: radial-gradient(
+    1em 2em at 0.5em 50%,
+    #5f1029 49%,
+    transparent 50%
+  );
+
+  border-radius: 0.5em / 1em;
+  width: 8em;
+  height: 2em;
+}
+
+.press .roll:nth-child(2) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(-3em, -4.5em)
+    skewX(-22.5deg);
+}
+
+.press .roll:nth-child(4) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(-2em, -0.5em)
+    skewX(-22.5deg);
+}
+
+.press .roll:nth-child(6) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(1em, -1em)
+    skewX(-22.5deg);
+}
+
+.press .roll:nth-child(12) {
+  transform:
+    translate(-50%, -50%)
+    rotateX(-45deg)
+    rotateZ(-45deg)
+    translate(-2em, 4.45em)
+    skewX(-22.5deg);
+}
+
+/* Animation */
+
+@keyframes gazettePrint {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(6em);
+  }
+}
+
+
+
+.gazette-feature-column {
+  grid-column: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+
+
+.gazette-layout > .letter-list {
+  grid-column: 2;
+}
+
+.gazette-layout > .gazette-notices {
+  grid-column: 3;
+}
+
+
+.gazette-masthead {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin: 20px auto;
+}
+
+/* Masthead text */
+.gazette-masthead-text {
+  min-width: 0;
+  text-align: center;
+}
+
+.gazette-masthead-text .gazette-kicker {
+  margin-top: 0;
+}
+
+.gazette-masthead-text h1 {
+  margin: 10px 0;
+}
+
+.gazette-masthead-text .gazette-subtitle {
+  margin-bottom: 0;
+}
+
+/* Printing press in masthead */
+.gazette-masthead .masthead-press {
+  position: relative;
+  width: 170px;
+  height: 155px;
+  margin: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 7px;
+  transform: none;
+  border-radius: 12px;
+}
+
+/* to keep the animation contained */
+.gazette-masthead .masthead-press .sheet,
+.gazette-masthead .masthead-press .roll {
+  position: absolute;
+}
+
+/* responsive*/
+
+
+@media (max-width: 768px) {
+  .gazette-masthead {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 15px auto;
+  }
+
+  .gazette-masthead .masthead-press {
+    width: 130px;
+    height: 115px;
+    margin: 0 auto 5px;
+    font-size: 6px;
+  }
+
+  .gazette-masthead-text h1 {
+    font-size: clamp(25px, 7vw, 38px);
+  }
+
+  .gazette-masthead-text .gazette-kicker {
+    font-size: 10px;
+  }
+
+  .gazette-masthead-text .gazette-subtitle {
+    font-size: 13px;
+  }
 }

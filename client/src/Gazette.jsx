@@ -124,7 +124,7 @@ export default function Gazette({ onGo }) {
     <>
       <main>
         <section className="gazette-screen active" id="gazetteScreen"
-  style={{ display: "flex", opacity: 1, visibility: "visible" }}>
+          style={{ display: "flex", opacity: 1, visibility: "visible" }}>
 
           <header className="gazette-header">
             <div className="gazette-topbar">
@@ -137,9 +137,7 @@ export default function Gazette({ onGo }) {
                 ← Back
               </a>
 
-              <nav className="gazette-nav"
-                aria-label="Gazette navigation">
-
+              <nav className="gazette-nav" aria-label="Gazette navigation">
                 <a className="active" href="#gazette"
                   onClick={event => event.preventDefault()}>
                   The Gazette
@@ -163,15 +161,37 @@ export default function Gazette({ onGo }) {
               </nav>
             </div>
 
-            <p className="gazette-kicker">
-              LETTERS FROM STRANGERS · REPLIES FROM KIND HEARTS · EST. 2026
-            </p>
+            {/* Masthead with printing press */}
+            <div className="gazette-masthead">
 
-            <h1>THE GENTLE READER'S GAZETTE</h1>
+              <div className="press masthead-press" aria-hidden="true">
+                <div className="sheet"></div>
+                <div className="roll"></div>
+                <div className="sheet"></div>
+                <div className="roll"></div>
+                <div className="sheet"></div>
+                <div className="roll"></div>
+                <div className="sheet"></div>
+                <div className="sheet"></div>
+                <div className="sheet"></div>
+                <div className="sheet"></div>
+                <div className="sheet"></div>
+                <div className="roll"></div>
+              </div>
 
-            <p className="gazette-subtitle">
-              Vol. 1 · No. 12 · A small collection of words looking for a little kindness.
-            </p>
+              <div className="gazette-masthead-text">
+                <p className="gazette-kicker">
+                  LETTERS FROM STRANGERS · REPLIES FROM KIND HEARTS · EST. 2026
+                </p>
+
+                <h1>THE GENTLE READER'S GAZETTE</h1>
+
+                <p className="gazette-subtitle">
+                  Vol. 1 · No. 12 · A small collection of words looking for a little kindness.
+                </p>
+              </div>
+
+            </div>
 
             <div className="gazette-rule"></div>
           </header>
@@ -216,10 +236,6 @@ export default function Gazette({ onGo }) {
                 private information.
               </div>
 
-              <div className="notice-stamp">
-                Accessibility note: dark paper tones are decorative;
-                text maintains high contrast.
-              </div>
             </aside>
 
           </div>
