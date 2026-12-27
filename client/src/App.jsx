@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import Typewriter from "./Typewriter.jsx";
 import Welcome from "./Welcome.jsx";
 import Choose from "./Choose.jsx";
 import Auth from "./Auth.jsx";
@@ -12,8 +13,15 @@ import Inbox from "./Inbox.jsx";
 import Settings from "./Settings.jsx";
 
 export default function App() {
-  const [screen, setScreen] = useState("welcome");
-  const [selectedLetterId, setSelectedLetterId] = useState(null);
+const [screen, setScreen] = useState(() => {
+  const hash = window.location.hash;
+
+  if (hash === "#home") return "choose";
+  if (hash === "#writerAuthScreen") return "auth";
+
+  return "welcome";
+});
+const [selectedLetterId, setSelectedLetterId] = useState(null);
 
   function navigate(nextScreen, letterId = null) {
     setSelectedLetterId(letterId);
@@ -22,12 +30,26 @@ export default function App() {
 
   return (
     <>
+      {/* 1. INTRO VIDEO */}
       {screen === "welcome" && (
-        <Welcome onContinue={() => navigate("choose")} />
+        <Welcome
+          onContinue={() => navigate("typewriter")}
+        />
       )}
 
-      {screen === "choose" && <Choose onGo={navigate} />}
+      {/* 2. TYPEWRITER INTRO */}
+      {screen === "typewriter" && (
+        <Typewriter
+          onContinue={() => navigate("choose")}
+        />
+      )}
 
+      {/* 3. CHOOSE WRITER OR READER */}
+      {screen === "choose" && (
+        <Choose onGo={navigate} />
+      )}
+
+      {/* OTHER EXISTING SCREENS */}
       {screen === "auth" && <Auth onGo={navigate} />}
 
       {screen === "desk" && <Desk onGo={navigate} />}
@@ -38,11 +60,17 @@ export default function App() {
 
       {screen === "diary" && <Diary onGo={navigate} />}
 
-      {screen === "published" && <Published onGo={navigate} />}
+      {screen === "published" && (
+        <Published onGo={navigate} />
+      )}
 
-      {screen === "moderator" && <Moderator onGo={navigate} />}
+      {screen === "moderator" && (
+        <Moderator onGo={navigate} />
+      )}
 
-      {screen === "gazette" && <Gazette onGo={navigate} />}
+      {screen === "gazette" && (
+        <Gazette onGo={navigate} />
+      )}
 
       {screen === "inbox" && (
         <Inbox
@@ -51,7 +79,9 @@ export default function App() {
         />
       )}
 
-      {screen === "settings" && <Settings onGo={navigate} />}
+      {screen === "settings" && (
+        <Settings onGo={navigate} />
+      )}
     </>
   );
 }

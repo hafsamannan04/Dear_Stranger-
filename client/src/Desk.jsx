@@ -164,9 +164,9 @@ export default function Desk({ onGo, startInWriting = false }) {
             }}>Desk</a>
 
           <a href="#diary" onClick={event => {
-  event.preventDefault();
-  onGo("diary");
-}}>Diary</a>
+            event.preventDefault();
+            onGo("diary");
+          }}>Diary</a>
 
           <a href="#writeSection"
             onClick={event => {
@@ -175,21 +175,21 @@ export default function Desk({ onGo, startInWriting = false }) {
             }}>Write</a>
 
           <a href="#published" onClick={event => {
-  event.preventDefault();
-  onGo("published");
-}}>Published</a>
+            event.preventDefault();
+            onGo("published");
+          }}>Published</a>
           <a href="#inbox" onClick={event => {
-  event.preventDefault();
-  onGo("inbox");
-}}>Inbox</a>
+            event.preventDefault();
+            onGo("inbox");
+          }}>Inbox</a>
           <a href="#settings" onClick={event => {
-  event.preventDefault();
-  onGo("settings");
-}}>Settings</a>
+            event.preventDefault();
+            onGo("settings");
+          }}>Settings</a>
           <a href="#moderator" onClick={event => {
-  event.preventDefault();
-  onGo("moderator");
-}}>Moderator</a>
+            event.preventDefault();
+            onGo("moderator");
+          }}>Moderator</a>
         </nav>
 
         <a className="logout" href="#logout"
@@ -212,27 +212,31 @@ export default function Desk({ onGo, startInWriting = false }) {
             <p className="writing-status" role="status">
               {message}
             </p>
-
             <section className="card">
-              <button type="button" className="startwriting"
-                onClick={startWriting}>
+              <button
+                type="button"
+                className="ds-envelope"
+                onClick={startWriting}
+                aria-label="Start writing"
+              >
+                <div className="ds-letter">
+                  <p className="ds-letter-heading">DEAR GENTLE WRITERS</p>
+                  <p className="ds-letter-line">Put your quietest thoughts on paper.</p>
+                  <p className="ds-letter-line">Seal what you’re ready to share.</p>
+                  <p className="ds-letter-cta">YOUR DESK AWAITS</p>
+                </div>
 
-                <span className="pen" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" strokeWidth="1.35"
-                    strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
-                    <line x1="16" y1="8" x2="2" y2="22"></line>
-                    <line x1="17.5" y1="15" x2="9" y2="15"></line>
-                  </svg>
-                </span>
+                <div className="ds-pocket">
+                  <div className="ds-flap-left" />
+                  <div className="ds-flap-right" />
+                  <div className="ds-flap-bottom" />
+                </div>
 
-                <span className="start">Start Writing</span>
-
-                <span className="start-sub">
-                  Open a lined sheet for a diary entry or a letter
-                </span>
+                <div className="ds-flap-top" />
+                <span className="ds-seal" aria-hidden="true">DS</span>
               </button>
+
+
 
               <div className="stats">
                 <div className="stat-tile">
@@ -299,12 +303,11 @@ export default function Desk({ onGo, startInWriting = false }) {
                 )}
               </span>
             </div>
-
             <div className="writing-grid">
-              <div className="paper">
-                <h2>
+              <div className="paper parchment-sheet">
+                <h2 className="parchment-heading">
                   {privacy === "private"
-                    ? "Private Diary Entry,"
+                    ? "Dear Soul Within,"
                     : "Dear Stranger,"}
                 </h2>
 
@@ -321,10 +324,13 @@ export default function Desk({ onGo, startInWriting = false }) {
                 <h3>Before you send</h3>
 
                 <label className="option-card">
-                  <input type="radio" name="privacy"
+                  <input
+                    type="radio"
+                    name="privacy"
                     value="private"
                     checked={privacy === "private"}
-                    onChange={() => setPrivacy("private")} />
+                    onChange={() => setPrivacy("private")}
+                  />
 
                   <span>
                     <strong>Keep private</strong>
@@ -333,10 +339,13 @@ export default function Desk({ onGo, startInWriting = false }) {
                 </label>
 
                 <label className="option-card">
-                  <input type="radio" name="privacy"
+                  <input
+                    type="radio"
+                    name="privacy"
                     value="public"
                     checked={privacy === "public"}
-                    onChange={() => setPrivacy("public")} />
+                    onChange={() => setPrivacy("public")}
+                  />
 
                   <span>
                     <strong>Share with the Gazette</strong>
@@ -353,12 +362,29 @@ export default function Desk({ onGo, startInWriting = false }) {
                   <small id="charCount">{text.length}/5000</small>
                 </div>
 
-                <button type="button" className="send-btn"
-                  onClick={submitNote} disabled={sending}>
+                <button
+                  type="button"
+                  className="send-btn"
+                  onClick={submitNote}
+                  disabled={sending}
+                >
                   {sending ? "Saving..." : "Stamp & Send"}
                 </button>
               </aside>
             </div>
+
+            <svg className="parchment-filter" aria-hidden="true">
+              <filter id="wavy2">
+                <feTurbulence
+                  x="0"
+                  y="0"
+                  baseFrequency="0.02"
+                  numOctaves="5"
+                  seed="1"
+                />
+                <feDisplacementMap in="SourceGraphic" scale="12" />
+              </filter>
+            </svg>
           </section>
         )}
 
@@ -382,8 +408,10 @@ export default function Desk({ onGo, startInWriting = false }) {
               <p className="footer-note">
                 Flag harmful posts or reach our team:
               </p>
-              <a className="footer-email"
-                href="mailto:report@dearstranger.org">
+              <a
+                className="footer-email"
+                href="mailto:report@dearstranger.org"
+              >
                 report@dearstranger.org
               </a>
             </div>

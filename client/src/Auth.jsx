@@ -79,10 +79,14 @@ onGo("desk");
           ← Back
         </button>
 
-        <svg className="envelope-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-        </svg>
+{/* Mini Typewriter animation */}
+<div className="mini-typewriter">
+  <div className="slide">
+    <i></i>
+  </div>
+  <div className="paper"></div>
+  <div className="keyboard"></div>
+</div>
 
         <blockquote className="auth-quote">
           “Write as if no one is watching. Share as if someone needs it.”
