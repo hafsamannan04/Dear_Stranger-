@@ -1914,3 +1914,11 @@ button {
     font-size: 13px;
   }
 }
+
+/*for typeweriter page - dear stranger */
+.letter-heading {
+  font-family: "Dancing Script", cursive;
+  color: #7d1533;
+  font-weight: 700;
+  font-size: 35px;
+}
