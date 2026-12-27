@@ -69,6 +69,14 @@ privateDefault: {
 replyNotify: {
   type: Boolean,
   default: true
+},
+isDeleted: {
+  type: Boolean,
+  default: false
+},
+deletedAt: {
+  type: Date,
+  default: null
 }
 }, { timestamps: true });
 
@@ -253,7 +261,7 @@ app.post("/api/writers/login", async (req, res) => {
 
   const writer = await Writer.findOne({ email });
 
-  if (!writer || !(await bcrypt.compare(password, writer.password))) {
+    if (!writer || writer.isDeleted || !(await bcrypt.compare(password, writer.password))) {
     return res.status(401).json({
       error: "Incorrect email or password."
     });
@@ -307,6 +315,31 @@ app.post("/api/writers/logout", (req, res) => {
     res.json({ message: "Logged out successfully." });
   });
 });
+
+app.delete("/api/writers/me", async (req, res) => {
+  if (!req.session.writerId) {
+    return res.status(401).json({ error: "Please log in first." });
+  }
+
+  const writer = await Writer.findByIdAndUpdate(
+    req.session.writerId,
+    { isDeleted: true, deletedAt: new Date() },
+    { new: true }
+  );
+
+  if (!writer) {
+    return res.status(404).json({ error: "Writer not found." });
+  }
+
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({ error: "Could not clear session." });
+    }
+    res.clearCookie("connect.sid");
+    res.json({ message: "Account deactivated." });
+  });
+});
+
 app.get("/api/diary", async (req, res) => {
   if (!req.session.writerId) {
     return res.status(401).json({ error: "Please log in first." });
