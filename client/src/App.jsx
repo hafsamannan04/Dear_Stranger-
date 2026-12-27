@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import Typewriter from "./Typewriter.jsx";
 import Welcome from "./Welcome.jsx";

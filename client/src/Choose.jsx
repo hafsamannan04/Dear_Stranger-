@@ -1,4 +1,3 @@
-
 export default function Choose({ onGo }) {
   return (
     <section id="chooseScreen" className="screen choose-screen active" aria-label="Choose how to enter">

@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 
 const LETTER_LINES = [
