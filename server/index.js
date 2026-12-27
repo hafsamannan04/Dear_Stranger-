@@ -220,20 +220,27 @@ app.post("/api/writers/signup", async (req, res) => {
     });
   }
 
-  const existingWriter = await Writer.findOne({ email });
+  const activeWriter = await Writer.findOne({ email, isDeleted: { $ne: true } });
 
-  if (existingWriter) {
+  if (activeWriter) {
     return res.status(409).json({
       error: "An account with this email already exists."
     });
   }
+
+  await Writer.updateMany(
+    { email, isDeleted: true },
+    { $set: { email: `deleted_${Date.now()}_${email}` } }
+  );
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
   const writer = await Writer.create({
     penName,
     email,
-    password: hashedPassword
+    password: hashedPassword,
+    isDeleted: false,
+    deletedAt: null
   });
 
   res.status(201).json({
