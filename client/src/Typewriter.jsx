@@ -90,11 +90,6 @@ export default function Typewriter({ onContinue }) {
         <source src="/typewriting.wav" type="audio/wav" />
       </audio>
 
-      <span className="flower flower-left">✦</span>
-      <span className="flower flower-right">✦</span>
-      <span className="flower flower-small-left">·</span>
-      <span className="flower flower-small-right">·</span>
-
       <div className="typewriter-stage">
 
         <div className="paper-sheet">
