@@ -9,23 +9,28 @@ const LETTER_LINES = [
 export default function Typewriter({ onContinue }) {
   const [lines, setLines] = useState(["", "", ""]);
   const [finished, setFinished] = useState(false);
+
   const audioRef = useRef(null);
+  const timerRef = useRef(null);
+  const cancelledRef = useRef(false);
 
   useEffect(() => {
     let lineIndex = 0;
     let charIndex = 0;
-    let timer;
     let cancelled = false;
+
+    cancelledRef.current = false;
 
     const audio = audioRef.current;
 
+    // to play the typewriter sound while the letter is being typed.
     if (audio) {
       audio.volume = 0.35;
-      audio.play().catch(() => {});
+      audio.play().catch(() => { });
     }
 
     function typeNext() {
-      if (cancelled) return;
+      if (cancelled || cancelledRef.current) return;
 
       if (lineIndex >= LETTER_LINES.length) {
         setFinished(true);
@@ -45,24 +50,34 @@ export default function Typewriter({ onContinue }) {
         });
 
         charIndex++;
-        timer = setTimeout(typeNext, 55);
+        timerRef.current = setTimeout(typeNext, 55);
       } else {
         lineIndex++;
         charIndex = 0;
-        timer = setTimeout(typeNext, 650);
+        timerRef.current = setTimeout(typeNext, 650);
       }
     }
 
-    timer = setTimeout(typeNext, 800);
+    timerRef.current = setTimeout(typeNext, 800);
 
     return () => {
       cancelled = true;
-      clearTimeout(timer);
+      cancelledRef.current = true;
+      clearTimeout(timerRef.current);
       audio?.pause();
     };
   }, []);
 
   function skipTyping() {
+
+    // to stop the animation when the user skips.
+    cancelledRef.current = true;
+
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+
     setLines([...LETTER_LINES]);
     setFinished(true);
 
@@ -95,7 +110,9 @@ export default function Typewriter({ onContinue }) {
           <div className="paper-copy">
 
             {lines.map((line, index) => (
-              <p key={index}>{line}</p>
+              <p key={index} className={index === 0 ? "letter-heading" : ""}>
+                {line}
+              </p>
             ))}
 
             <div className="paper-cta">
