@@ -575,7 +575,7 @@ export default function Settings({ onGo }) {
 
               <div className="social-links" aria-label="Social media">
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/reports.dearstranger/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -583,7 +583,7 @@ export default function Settings({ onGo }) {
                 </a>
 
                 <a
-                  href="https://x.com"
+                  href="https://x.com/dearstranger123"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -591,7 +591,7 @@ export default function Settings({ onGo }) {
                 </a>
 
                 <a
-                  href="https://tiktok.com"
+                  href="https://www.tiktok.com/@dearstranger.team"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -607,12 +607,9 @@ export default function Settings({ onGo }) {
                 Flag harmful posts or reach our team:
               </p>
 
-              <a
-                className="footer-email"
-                href="mailto:report@dearstranger.org"
-              >
-                report@dearstranger.org
-              </a>
+              <a className="footer-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=reports.dearstranger@gmail.com&su=Report%20-%20Dear%20Stranger"
+              target="_blank" rel="noopener noreferrer">reports.dearstranger@gmail.com</a>
+
             </div>
 
             <div className="footer-col">

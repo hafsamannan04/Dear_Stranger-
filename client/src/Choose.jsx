@@ -129,9 +129,9 @@ export default function Choose({ onGo }) {
             <p className="footer-tagline">Be kind. Be gentle. Someone is reading.</p>
 
             <div className="social-links" aria-label="Social media">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
-              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
+              <a href="https://www.instagram.com/reports.dearstranger/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+              <a href="https://x.com/dearstranger123" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+              <a href="https://www.tiktok.com/@dearstranger.team" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
             </div>
           </div>
 
@@ -160,9 +160,8 @@ export default function Choose({ onGo }) {
             <h4>Safety &amp; Reports</h4>
             <p className="footer-note">Flag harmful posts or reach our team:</p>
 
-            <a className="footer-email" href="mailto:report@dearstranger.org">
-              report@dearstranger.org
-            </a>
+            <a className="footer-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=reports.dearstranger@gmail.com&su=Report%20-%20Dear%20Stranger"
+            target="_blank" rel="noopener noreferrer">reports.dearstranger@gmail.com</a>
 
             <p className="footer-note">
               <a href="#auth" className="footer-email" onClick={event => {

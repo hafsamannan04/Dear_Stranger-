@@ -314,9 +314,9 @@ export default function Diary({ onGo }) {
               </p>
 
               <div className="social-links">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">IG</a>
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
-                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TT</a>
+                <a href="https://www.instagram.com/reports.dearstranger/" target="_blank" rel="noopener noreferrer">IG</a>
+                <a href="https://x.com/dearstranger123" target="_blank" rel="noopener noreferrer">X</a>
+                <a href="https://www.tiktok.com/@dearstranger.team" target="_blank" rel="noopener noreferrer">TT</a>
               </div>
             </div>
 
@@ -326,10 +326,9 @@ export default function Diary({ onGo }) {
                 Flag harmful posts or reach our team:
               </p>
 
-              <a className="footer-email"
-                href="mailto:report@dearstranger.org">
-                report@dearstranger.org
-              </a>
+              <a className="footer-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=reports.dearstranger@gmail.com&su=Report%20-%20Dear%20Stranger"
+              target="_blank" rel="noopener noreferrer">reports.dearstranger@gmail.com</a>
+
             </div>
 
             <div className="footer-col">

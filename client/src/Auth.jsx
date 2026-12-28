@@ -157,7 +157,7 @@ onGo("desk");
             <input id="penName" name="penName" type="text" placeholder="Only you see this. Readers never will." required />
 
             <label htmlFor="signupEmail">Email</label>
-            <input id="signupEmail" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+            <input id="signupEmail" name="email" type="email" autoComplete="email" placeholder="iman@example.com" required />
 
             <label htmlFor="signupPassword">Password</label>
             <div className="password-wrap">
