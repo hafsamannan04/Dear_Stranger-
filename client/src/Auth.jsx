@@ -1,10 +1,71 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+
+const GOOGLE_CLIENT_ID =
+  import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+  "1078108050504-m5qrh4nrin7kgns0p88on9ulpf6t8jad.apps.googleusercontent.com";
 
 export default function Auth({ onGo }) {
   const [isSignup, setIsSignup] = useState(false);
   const [loginMessage, setLoginMessage] = useState("");
   const [signupMessage, setSignupMessage] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberDevice, setRememberDevice] = useState(false);
+  const googleBtnRef = useRef(null);
+
+  useEffect(() => {
+    let attempts = 0;
+
+    function initGoogle() {
+      if (!window.google?.accounts?.id) {
+        if (attempts < 20) {
+          attempts += 1;
+          setTimeout(initGoogle, 200);
+        }
+        return;
+      }
+
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: async (response) => {
+          try {
+            const res = await fetch("/api/writers/google", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ credential: response.credential })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+              setLoginMessage(data.error || "Google sign-in failed.");
+              setSignupMessage(data.error || "Google sign-in failed.");
+              return;
+            }
+
+            onGo("desk");
+          } catch (error) {
+            setLoginMessage("Unable to connect to the server.");
+            setSignupMessage("Unable to connect to the server.");
+          }
+        }
+      });
+
+        if (googleBtnRef.current) {
+        googleBtnRef.current.innerHTML = "";
+          window.google.accounts.id.renderButton(googleBtnRef.current, {
+          theme: "outline",
+          size: "large",
+          text: "continue_with",
+          shape: "rectangular",
+          width: 280
+        });
+
+      }
+
+    }
+
+    initGoogle();
+  }, [onGo]);
 
   async function handleSignup(event) {
     event.preventDefault();
@@ -54,7 +115,7 @@ export default function Auth({ onGo }) {
       const response = await fetch("/api/writers/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email, password, rememberDevice })
       });
 
       const data = await response.json();
@@ -78,14 +139,14 @@ onGo("desk");
           ← Back
         </button>
 
-{/* Mini Typewriter animation */}
-<div className="mini-typewriter">
-  <div className="slide">
+   {/* Mini Typewriter animation */}
+   <div className="mini-typewriter">
+   <div className="slide">
     <i></i>
-  </div>
-  <div className="paper"></div>
+    </div>
+    <div className="paper"></div>
   <div className="keyboard"></div>
-</div>
+  </div>
 
         <blockquote className="auth-quote">
           “Write as if no one is watching. Share as if someone needs it.”
@@ -128,13 +189,18 @@ onGo("desk");
             <div className="password-wrap">
               <input id="loginPassword" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="••••••••" required />
               <button className="show-password" type="button"
-  onClick={() => setShowPassword(!showPassword)}>
-  {showPassword ? "Hide" : "Show"}
-</button>
+              onClick={() => setShowPassword(!showPassword)}>
+              {showPassword ? "Hide" : "Show"}
+              </button>
             </div>
 
             <label className="remember-row">
-              <input type="checkbox" id="rememberDevice" disabled />
+              <input
+                type="checkbox"
+                id="rememberDevice"
+                checked={rememberDevice}
+                onChange={(e) => setRememberDevice(e.target.checked)}
+              />
               <span>Keep me signed in on this device</span>
             </label>
 
@@ -163,18 +229,18 @@ onGo("desk");
             <div className="password-wrap">
               <input id="signupPassword" name="password" type={showPassword ? "text" : "password"} autoComplete="new-password" placeholder="At least 8 characters" minLength={8} required />
               <button className="show-password" type="button"
-  onClick={() => setShowPassword(!showPassword)}>
-  {showPassword ? "Hide" : "Show"}
-</button>
+              onClick={() => setShowPassword(!showPassword)}>
+             {showPassword ? "Hide" : "Show"}
+             </button>
             </div>
 
             <label htmlFor="confirmPassword">Confirm password</label>
             <div className="password-wrap">
               <input id="confirmPassword" name="confirmPassword" type={showPassword ? "text" : "password"} autoComplete="new-password" placeholder="Repeat password" required />
               <button className="show-password" type="button"
-  onClick={() => setShowPassword(!showPassword)}>
-  {showPassword ? "Hide" : "Show"}
-</button>
+              onClick={() => setShowPassword(!showPassword)}>
+              {showPassword ? "Hide" : "Show"}
+            </button>
             </div>
 
             <label className="remember-row">
@@ -188,6 +254,66 @@ onGo("desk");
               {signupMessage}
             </p>
           </form>
+
+            <div style={{ marginTop: "16px", textAlign: "center" }}>
+            <p style={{ margin: "0 0 10px", fontSize: "0.85rem", opacity: 0.7 }}>or</p>
+
+            <div
+              style={{
+                position: "relative",
+                display: "inline-flex",
+                justifyContent: "center",
+                alignItems: "center",
+                width: "100%",
+                maxWidth: "280px",
+                height: "44px",
+                margin: "0 auto",
+                overflow: "hidden",
+                borderRadius: "8px"
+              }}
+            >
+              <button
+                type="button"
+                className="outline-button"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "10px",
+                  borderRadius: "8px",
+                  border: "1px solid #9d2b4f",
+                  background: "linear-gradient(90deg, #c64b6d 0%, #9f2d4f 100%)",
+                  color: "#ffffff",
+                  fontWeight: 500,
+                  pointerEvents: "none"
+                }}
+              >
+                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+
+              <div
+                ref={googleBtnRef}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  opacity: 0.01,
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  cursor: "pointer"
+                }}
+              />
+            </div>
+          </div>
+
         </div>
 
         <p className="privacy-line">

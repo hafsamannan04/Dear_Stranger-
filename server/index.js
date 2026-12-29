@@ -4,6 +4,13 @@ import cors from "cors";
 import bcrypt from "bcryptjs";
 import session from "express-session";
 import MongoStore from "connect-mongo";
+import { OAuth2Client } from "google-auth-library";
+
+const GOOGLE_CLIENT_ID =
+  process.env.GOOGLE_CLIENT_ID ||
+  "1078108050504-m5qrh4nrin7kgns0p88on9ulpf6t8jad.apps.googleusercontent.com";
+
+const googleClient = new OAuth2Client(GOOGLE_CLIENT_ID);
 
 const app = express();
 app.use(cors());
@@ -53,9 +60,15 @@ const writerSchema = new mongoose.Schema({
     lowercase: true,
     unique: true
   },
-    password: {
+  password: {
     type: String,
-    required: true
+    required: false,
+    default: null
+  },
+  googleId: {
+    type: String,
+    sparse: true,
+    unique: true
   },
   role: {
   type: String,
@@ -201,9 +214,6 @@ if (!letter || letter.status !== "approved") {
     res.status(201).json(response);
 });
 
-
-// 👇 PASTE THE BIG WRITER SIGNUP CODE HERE
-
 app.post("/api/writers/signup", async (req, res) => {
   const penName = typeof req.body?.penName === "string"
     ? req.body.penName.trim() : "";
@@ -268,7 +278,7 @@ app.post("/api/writers/login", async (req, res) => {
 
   const writer = await Writer.findOne({ email });
 
-    if (!writer || writer.isDeleted || !(await bcrypt.compare(password, writer.password))) {
+  if (!writer || writer.isDeleted || !writer.password || !(await bcrypt.compare(password, writer.password))) {
     return res.status(401).json({
       error: "Incorrect email or password."
     });
@@ -281,6 +291,10 @@ app.post("/api/writers/login", async (req, res) => {
 });
 
 req.session.writerId = writer._id.toString();
+const rememberDevice = Boolean(req.body?.rememberDevice);
+req.session.cookie.maxAge = rememberDevice
+  ? 30 * 24 * 60 * 60 * 1000
+  : 24 * 60 * 60 * 1000;
 
   res.json({
     message: "Login successful.",
@@ -291,6 +305,83 @@ req.session.writerId = writer._id.toString();
     }
   });
 });
+
+app.post("/api/writers/google", async (req, res) => {
+  try {
+    const credential = typeof req.body?.credential === "string"
+      ? req.body.credential : "";
+
+    if (!credential) {
+      return res.status(400).json({ error: "Missing Google credential." });
+    }
+
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: GOOGLE_CLIENT_ID
+    });
+
+    const payload = ticket.getPayload();
+    const googleId = payload.sub;
+    const email = String(payload.email || "").trim().toLowerCase();
+    const penName = String(payload.name || email.split("@")[0]).trim().slice(0, 50);
+
+    let writer = await Writer.findOne({
+      isDeleted: { $ne: true },
+      $or: [{ googleId }, { email }]
+    });
+
+    if (!writer) {
+      const deletedWriter = await Writer.findOne({
+        isDeleted: true,
+        $or: [{ googleId }, { email }]
+      });
+
+      if (deletedWriter) {
+        await Writer.updateMany(
+          { isDeleted: true, $or: [{ googleId }, { email }] },
+          {
+            $set: { email: `deleted_${Date.now()}_${email}` },
+            $unset: { googleId: "" }
+          }
+        );
+      }
+
+      writer = await Writer.create({
+        penName,
+        email,
+        googleId,
+        password: null,
+        isDeleted: false,
+        deletedAt: null
+      });
+    } else if (!writer.googleId) {
+      writer.googleId = googleId;
+      await writer.save();
+    }
+
+    await new Promise((resolve, reject) => {
+      req.session.regenerate(error => {
+        if (error) reject(error);
+        else resolve();
+      });
+    });
+
+    req.session.writerId = writer._id.toString();
+
+    res.json({
+      message: "Google login successful.",
+      writer: {
+        id: writer._id,
+        penName: writer.penName,
+        email: writer.email
+      }
+    });
+  } catch (error) {
+    console.error("Google token verification failed:", error.message);
+    res.status(401).json({ error: "Invalid Google token." });
+  }
+});
+
 app.get("/api/writers/me", async (req, res) => {
   if (!req.session.writerId) {
     return res.status(401).json({
@@ -331,7 +422,7 @@ app.delete("/api/writers/me", async (req, res) => {
   const writer = await Writer.findByIdAndUpdate(
     req.session.writerId,
     { isDeleted: true, deletedAt: new Date() },
-    { new: true }
+    { returnDocument: "after" }
   );
 
   if (!writer) {
