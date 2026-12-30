@@ -1,5 +1,5 @@
-import { useState } from "react";
-// Importing react components
+
+import { useState, useEffect } from "react";
 import Typewriter from "./Typewriter.jsx";
 import Welcome from "./Welcome.jsx";
 import Choose from "./Choose.jsx";
@@ -19,7 +19,7 @@ export default function App() {
   const [screen, setScreen] = useState(() => {
     const hash = window.location.hash;
 
-    //To open a page based on the URL
+    // To open a page based on the URL
     if (hash === "#home") return "choose";
     if (hash === "#writerAuthScreen") return "auth";
     if (hash === "#guidelines") return "guidelines";
@@ -27,8 +27,38 @@ export default function App() {
 
     return "welcome";
   });
-  // to keep track of the letter selected by the user
+
+  // To keep track of the letter selected by the user
   const [selectedLetterId, setSelectedLetterId] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function checkSession() {
+      try {
+        const res = await fetch("/api/writers/me", {
+          credentials: "include"
+        });
+
+        if (!cancelled && res.ok) {
+          setScreen("desk");
+        }
+      } catch (error) {
+        // Keep default screen if server is unreachable
+      } finally {
+        if (!cancelled) {
+          setCheckingAuth(false);
+        }
+      }
+    }
+
+    checkSession();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Function to move between pages
   function navigate(nextScreen, letterId = null) {
@@ -36,10 +66,14 @@ export default function App() {
     setScreen(nextScreen);
   }
 
+  if (checkingAuth) {
+    return null;
+  }
+
   return (
     <>
-      {/* Intro video section */}     
-       {screen === "welcome" && (
+      {/* Intro video section */}
+      {screen === "welcome" && (
         <Welcome
           onContinue={() => navigate("typewriter")}
         />
@@ -52,7 +86,7 @@ export default function App() {
         />
       )}
 
-      {/*choose writer / reader section */}
+      {/* Choose writer / reader section */}
       {screen === "choose" && (
         <Choose onGo={navigate} />
       )}
