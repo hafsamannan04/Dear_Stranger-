@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Typewriter from "./Typewriter.jsx";
 import Welcome from "./Welcome.jsx";
 import Choose from "./Choose.jsx";
@@ -12,19 +12,52 @@ import Inbox from "./Inbox.jsx";
 import Settings from "./Settings.jsx";
 
 export default function App() {
-const [screen, setScreen] = useState(() => {
-  const hash = window.location.hash;
+  const [screen, setScreen] = useState(() => {
+    const hash = window.location.hash;
 
-  if (hash === "#home") return "choose";
-  if (hash === "#writerAuthScreen") return "auth";
+    if (hash === "#home") return "choose";
+    if (hash === "#writerAuthScreen") return "auth";
 
-  return "welcome";
-});
-const [selectedLetterId, setSelectedLetterId] = useState(null);
+    return "welcome";
+  });
+  const [selectedLetterId, setSelectedLetterId] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function checkSession() {
+      try {
+        const res = await fetch("/api/writers/me", {
+          credentials: "include"
+        });
+
+        if (!cancelled && res.ok) {
+          setScreen("desk");
+        }
+      } catch (error) {
+        // Keep default screen if server is unreachable
+      } finally {
+        if (!cancelled) {
+          setCheckingAuth(false);
+        }
+      }
+    }
+
+    checkSession();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function navigate(nextScreen, letterId = null) {
     setSelectedLetterId(letterId);
     setScreen(nextScreen);
+  }
+
+  if (checkingAuth) {
+    return null;
   }
 
   return (

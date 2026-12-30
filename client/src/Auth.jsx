@@ -30,6 +30,7 @@ export default function Auth({ onGo }) {
           try {
             const res = await fetch("/api/writers/google", {
               method: "POST",
+              credentials: "include",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ credential: response.credential })
             });
@@ -84,6 +85,7 @@ export default function Auth({ onGo }) {
     try {
       const response = await fetch("/api/writers/signup", {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ penName, email, password })
       });
@@ -114,6 +116,7 @@ export default function Auth({ onGo }) {
     try {
       const response = await fetch("/api/writers/login", {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password, rememberDevice })
       });

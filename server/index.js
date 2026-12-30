@@ -13,15 +13,18 @@ const GOOGLE_CLIENT_ID =
 const googleClient = new OAuth2Client(GOOGLE_CLIENT_ID);
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+  credentials: true
+}));
 app.use(express.json({ limit: "10kb" }));
 app.use(session({
   secret: process.env.SESSION_SECRET,
   store: MongoStore.create({
-  mongoUrl: process.env.MONGODB_URI,
-  dbName: "dear_stranger",
-  collectionName: "sessions"
-}),
+    mongoUrl: process.env.MONGODB_URI,
+    dbName: "dear_stranger",
+    collectionName: "sessions"
+  }),
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -71,26 +74,26 @@ const writerSchema = new mongoose.Schema({
     unique: true
   },
   role: {
-  type: String,
-  enum: ["writer", "moderator"],
-  default: "writer"
-},
-privateDefault: {
-  type: Boolean,
-  default: true
-},
-replyNotify: {
-  type: Boolean,
-  default: true
-},
-isDeleted: {
-  type: Boolean,
-  default: false
-},
-deletedAt: {
-  type: Date,
-  default: null
-}
+    type: String,
+    enum: ["writer", "moderator"],
+    default: "writer"
+  },
+  privateDefault: {
+    type: Boolean,
+    default: true
+  },
+  replyNotify: {
+    type: Boolean,
+    default: true
+  },
+  isDeleted: {
+    type: Boolean,
+    default: false
+  },
+  deletedAt: {
+    type: Date,
+    default: null
+  }
 }, { timestamps: true });
 
 const Writer = mongoose.model("Writer", writerSchema);
@@ -188,30 +191,18 @@ app.post("/api/responses", async (req, res) => {
     });
   }
 
+  const letter = await Letter.findById(letterId);
+
+  if (!letter || letter.status !== "approved") {
+    return res.status(404).json({ error: "Published letter not found." });
+  }
+
   const response = await Response.create({
     text,
     letterId
   });
 
   res.status(201).json(response);
-});
-// RESPONSE ROUTE ABOVE
-
-app.post("/api/responses", async (req, res) => {
-
-    // response code...
-    const letter = await Letter.findById(letterId);
-
-if (!letter || letter.status !== "approved") {
-  return res.status(404).json({ error: "Published letter not found." });
-}
-
-    const response = await Response.create({
-        text,
-        letterId
-    });
-
-    res.status(201).json(response);
 });
 
 app.post("/api/writers/signup", async (req, res) => {
@@ -284,17 +275,17 @@ app.post("/api/writers/login", async (req, res) => {
     });
   }
   await new Promise((resolve, reject) => {
-  req.session.regenerate(error => {
-    if (error) reject(error);
-    else resolve();
+    req.session.regenerate(error => {
+      if (error) reject(error);
+      else resolve();
+    });
   });
-});
 
-req.session.writerId = writer._id.toString();
-const rememberDevice = Boolean(req.body?.rememberDevice);
-req.session.cookie.maxAge = rememberDevice
-  ? 30 * 24 * 60 * 60 * 1000
-  : 24 * 60 * 60 * 1000;
+  req.session.writerId = writer._id.toString();
+  const rememberDevice = Boolean(req.body?.rememberDevice);
+  req.session.cookie.maxAge = rememberDevice
+    ? 30 * 24 * 60 * 60 * 1000
+    : 24 * 60 * 60 * 1000;
 
   res.json({
     message: "Login successful.",
@@ -367,6 +358,7 @@ app.post("/api/writers/google", async (req, res) => {
     });
 
     req.session.writerId = writer._id.toString();
+    req.session.cookie.maxAge = 30 * 24 * 60 * 60 * 1000;
 
     res.json({
       message: "Google login successful.",
