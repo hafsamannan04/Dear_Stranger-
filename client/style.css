@@ -1109,6 +1109,7 @@ button {
 /* Ui elemnets added to frontend  */
 
 /* mini typewriter -  login page */
+/* Loader animation adapted from Adeoye O. (n.d.), Uiverse. */
 .mini-typewriter {
   --blue: #8b5cf6;
   --blue-dark: #fdba74;
@@ -1355,6 +1356,7 @@ button {
 }
 
 /* envelope with card -  desk page */
+/* Card UI adapted from SmookyDev (n.d.), Uiverse.*/
 
 .card {
   min-width: 0;
@@ -1517,6 +1519,7 @@ button {
 }
 
 /* Whole-letter parchment card  - write page */
+/* Card UI adapted from Toseef-Ahmad (n.d.), Uiverse.*/
 .paper.parchment-sheet {
   position: relative;
   background: transparent;
@@ -1568,6 +1571,7 @@ button {
 
 
 /*  priting press - the gazette */
+/* Background pattern adapted from preet_7613 (n.d.), Uiverse. */
 
 .press {
   background: transparent;
@@ -1922,3 +1926,4 @@ button {
   font-weight: 700;
   font-size: 35px;
 }
+

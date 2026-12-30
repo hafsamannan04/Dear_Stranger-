@@ -211,6 +211,7 @@ export default function Desk({ onGo, startInWriting = false }) {
             <p className="writing-status" role="status">
               {message}
             </p>
+            {/* Interactive envelope card adapted from SmookyDev (n.d.), Uiverse. */}
             <section className="card">
               <button
                 type="button"
@@ -371,7 +372,7 @@ export default function Desk({ onGo, startInWriting = false }) {
                 </button>
               </aside>
             </div>
-
+{/* Parchment writing card and wavy SVG filter adapted from Toseef-Ahmad (n.d.), Uiverse. */}
             <svg className="parchment-filter" aria-hidden="true">
               <filter id="wavy2">
                 <feTurbulence

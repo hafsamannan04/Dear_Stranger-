@@ -1,4 +1,5 @@
 import { useState } from "react";
+// Importing react components
 import Typewriter from "./Typewriter.jsx";
 import Welcome from "./Welcome.jsx";
 import Choose from "./Choose.jsx";
@@ -10,18 +11,26 @@ import Moderator from "./Moderator.jsx";
 import Gazette from "./Gazette.jsx";
 import Inbox from "./Inbox.jsx";
 import Settings from "./Settings.jsx";
+import Guidelines from "./Guidelines.jsx";
+import HowItWorks from "./HowItWorks.jsx";
 
+// To keep track of the page the user is on
 export default function App() {
-const [screen, setScreen] = useState(() => {
-  const hash = window.location.hash;
+  const [screen, setScreen] = useState(() => {
+    const hash = window.location.hash;
 
-  if (hash === "#home") return "choose";
-  if (hash === "#writerAuthScreen") return "auth";
+    //To open a page based on the URL
+    if (hash === "#home") return "choose";
+    if (hash === "#writerAuthScreen") return "auth";
+    if (hash === "#guidelines") return "guidelines";
+    if (hash === "#how-it-works") return "howItWorks";
 
-  return "welcome";
-});
-const [selectedLetterId, setSelectedLetterId] = useState(null);
+    return "welcome";
+  });
+  // to keep track of the letter selected by the user
+  const [selectedLetterId, setSelectedLetterId] = useState(null);
 
+  // Function to move between pages
   function navigate(nextScreen, letterId = null) {
     setSelectedLetterId(letterId);
     setScreen(nextScreen);
@@ -29,26 +38,26 @@ const [selectedLetterId, setSelectedLetterId] = useState(null);
 
   return (
     <>
-      {/* 1. INTRO VIDEO */}
-      {screen === "welcome" && (
+      {/* Intro video section */}     
+       {screen === "welcome" && (
         <Welcome
           onContinue={() => navigate("typewriter")}
         />
       )}
 
-      {/* 2. TYPEWRITER INTRO */}
+      {/* Typewriter intro section */}
       {screen === "typewriter" && (
         <Typewriter
           onContinue={() => navigate("choose")}
         />
       )}
 
-      {/* 3. CHOOSE WRITER OR READER */}
+      {/*choose writer / reader section */}
       {screen === "choose" && (
         <Choose onGo={navigate} />
       )}
 
-      {/* OTHER EXISTING SCREENS */}
+      {/* Other landing pages */}
       {screen === "auth" && <Auth onGo={navigate} />}
 
       {screen === "desk" && <Desk onGo={navigate} />}
@@ -80,6 +89,14 @@ const [selectedLetterId, setSelectedLetterId] = useState(null);
 
       {screen === "settings" && (
         <Settings onGo={navigate} />
+      )}
+
+      {screen === "guidelines" && (
+        <Guidelines onGo={navigate} />
+      )}
+
+      {screen === "howItWorks" && (
+        <HowItWorks onGo={navigate} />
       )}
     </>
   );

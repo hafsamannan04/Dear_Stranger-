@@ -12,6 +12,7 @@ export default function Gazette({ onGo }) {
   const dialog = useRef(null);
   console.log("Gazette component is rendering");
 
+  // to load the Gazette stylesheet
   useEffect(() => {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
@@ -32,6 +33,7 @@ export default function Gazette({ onGo }) {
     return data;
   }
 
+  // Fetch published letters from the server
   async function loadLetters() {
     try {
       const data = await request("/api/letters");
@@ -119,6 +121,13 @@ export default function Gazette({ onGo }) {
     );
   }
 
+  // to switch screens inside React without reloading the page
+  function goTo(event, screen) {
+    event.preventDefault();
+    onGo(screen);
+    window.scrollTo(0, 0);
+  }
+
   return (
     <>
       <main>
@@ -142,11 +151,13 @@ export default function Gazette({ onGo }) {
                   The Gazette
                 </a>
 
-                <a href="/landing_page/how-it-works.html">
+                <a href="#how-it-works"
+                  onClick={event => goTo(event, "howItWorks")}>
                   How it works
                 </a>
 
-                <a href="/landing_page/guidelines.html">
+                <a href="#guidelines"
+                  onClick={event => goTo(event, "guidelines")}>
                   Guidelines
                 </a>
 
@@ -161,6 +172,7 @@ export default function Gazette({ onGo }) {
             </div>
 
             {/* Masthead with printing press */}
+            {/* Background pattern adapted from preet_7613 (n.d.), Uiverse. */}
             <div className="gazette-masthead">
 
               <div className="press masthead-press" aria-hidden="true">
@@ -269,7 +281,7 @@ export default function Gazette({ onGo }) {
                 </p>
 
                 <a className="footer-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=reports.dearstranger@gmail.com&su=Report%20-%20Dear%20Stranger"
-                 target="_blank" rel="noopener noreferrer">reports.dearstranger@gmail.com</a>
+                  target="_blank" rel="noopener noreferrer">reports.dearstranger@gmail.com</a>
 
               </div>
 
@@ -295,7 +307,8 @@ export default function Gazette({ onGo }) {
 
             <div className="footer-bottom">
               <span>© 2026 Dear Stranger</span>
-              <a href="/landing_page/guidelines.html">
+              <a href="#guidelines"
+                onClick={event => goTo(event, "guidelines")}>
                 Guidelines
               </a>
             </div>

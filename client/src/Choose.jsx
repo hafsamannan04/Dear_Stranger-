@@ -1,9 +1,9 @@
+// Choose how to enter the website page
 export default function Choose({ onGo }) {
   return (
     <section id="chooseScreen" className="screen choose-screen active" aria-label="Choose how to enter">
-      <div className="postmark postmark-top" aria-hidden="true"><span>POSTED</span></div>
-      <div className="postmark postmark-bottom" aria-hidden="true"></div>
-
+    
+      {/* Main navigation */}
       <header className="site-header">
         <div className="top-navbar">
           <div className="nav-brand">
@@ -35,13 +35,15 @@ export default function Choose({ onGo }) {
       </header>
 
       <main className="choose-content">
-        <p className="pre-title">ANONYMOUS LETTERS &amp; KINDNESS</p>
+        
+        <p className="pre-title"> A LITTLE SPACE FOR EVERY HEART</p>
         <h1>How would you like to enter?</h1>
 
         <p className="choose-intro">
           Every letter is shared anonymously. Readers can read approved letters and leave gentle replies.
         </p>
 
+        {/* Writer and reader options */}
         <div className="role-grid">
           <article className="role-card">
             <div className="role-icon" aria-hidden="true">
@@ -89,6 +91,7 @@ export default function Choose({ onGo }) {
           </article>
         </div>
 
+        {/* Safety promises */}
         <div className="trust-strip" aria-label="Safety promises">
           <div className="trust-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -114,6 +117,7 @@ export default function Choose({ onGo }) {
         </div>
       </main>
 
+      {/* Footer links and information */}
       <footer className="site-footer">
         <div className="footer-grid">
           <div className="footer-col">
