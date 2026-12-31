@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+// to keep track of whether the intro video is muted
 export default function Welcome({ onContinue }) {
   const [muted, setMuted] = useState(true);
 
@@ -17,6 +17,7 @@ export default function Welcome({ onContinue }) {
         </video>
       </div>
 
+      {/* Button to turn the video sound on or off */}
       <button
         className="sound-toggle"
         onClick={() => setMuted(!muted)}
