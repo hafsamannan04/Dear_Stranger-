@@ -211,6 +211,8 @@ export default function Desk({ onGo, startInWriting = false }) {
             <p className="writing-status" role="status">
               {message}
             </p>
+
+            {/* Interactive envelope card adapted from SmookyDev (n.d.), Uiverse. */}
             <section className="card">
               <button
                 type="button"
@@ -302,6 +304,8 @@ export default function Desk({ onGo, startInWriting = false }) {
                 )}
               </span>
             </div>
+            
+            {/* Parchment writing card and wavy SVG filter adapted from Toseef-Ahmad (n.d.), Uiverse. */}
             <div className="writing-grid">
               <div className="paper parchment-sheet">
                 <h2 className="parchment-heading">
@@ -408,8 +412,8 @@ export default function Desk({ onGo, startInWriting = false }) {
                 Flag harmful posts or reach our team:
               </p>
 
-            <a className="footer-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=reports.dearstranger@gmail.com&su=Report%20-%20Dear%20Stranger"
-            target="_blank" rel="noopener noreferrer">reports.dearstranger@gmail.com</a>
+              <a className="footer-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=reports.dearstranger@gmail.com&su=Report%20-%20Dear%20Stranger"
+                target="_blank" rel="noopener noreferrer">reports.dearstranger@gmail.com</a>
 
             </div>
 
