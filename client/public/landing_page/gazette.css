@@ -475,15 +475,283 @@ button {
     text-decoration: none;
 }
 
-/* Mobile */
+.letter-feature,
+.letter-card,
+#dialogLetterText,
+.footer-email {
+    overflow-wrap: anywhere;
+}
 
+/* Tablet */
 @media (max-width: 980px) {
     .gazette-layout,
-    .footer-grid {
-        grid-template-columns: 1fr;
+    .footer-grid,
+    .letter-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    .gazette-screen {
+        padding: 16px 16px 32px;
+    }
+
+    .gazette-topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .text-back {
+        align-self: flex-start;
+        min-height: 44px;
+    }
+
+    .gazette-nav {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .gazette-nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    .gazette-nav .nav-pill {
+        grid-column: 1 / -1;
+    }
+
+    .gazette-header h1 {
+        font-size: clamp(1.8rem, 9vw, 2.3rem);
+        line-height: 1.2;
+    }
+
+    .gazette-kicker {
+        letter-spacing: 0.1em;
+        line-height: 1.6;
+    }
+
+    .letter-feature,
+    .letter-card,
+    .gazette-notices {
+        padding: 20px 18px;
+    }
+
+    .read-link {
+        min-height: 44px;
+    }
+
+    .letter-dialog {
+        width: calc(100% - 24px);
+        max-height: 85dvh;
+        overflow-y: auto;
+        padding: 24px 18px;
+    }
+
+    .dialog-close {
+        width: 44px;
+        height: 44px;
+        top: 8px;
+        right: 8px;
+    }
+
+    .letter-dialog h2 {
+        padding-right: 36px;
+    }
+
+    .letter-dialog .primary-button {
+        width: 100%;
+    }
+
+    .social-links a {
+        width: 44px;
+        height: 44px;
+    }
+
+    .emergency-links a {
+        padding: 8px 0;
+    }
+}
+
+/* ===== Layout fix: keep this last ===== */
+
+.gazette-screen,
+.gazette-layout,
+.letter-feature,
+.letter-card,
+.letter-list,
+.gazette-notices {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.letter-feature,
+.letter-card {
+    overflow-wrap: break-word;
+}
+
+.letter-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.read-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+
+    .gazette-screen {
+        padding: 16px 16px 32px;
+    }
+
+    .gazette-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .gazette-layout > * {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        position: static;
+        transform: none;
     }
 
     .letter-list {
+        display: grid;
         grid-template-columns: 1fr;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .letter-feature,
+    .letter-card,
+    .gazette-notices {
+        width: 100%;
+        max-width: 100%;
+        padding: 22px;
+    }
+
+    .gazette-header {
+        width: 100%;
+    }
+
+    .gazette-header h1 {
+        font-size: clamp(1.8rem, 7vw, 2.8rem);
+    }
+
+    .gazette-kicker {
+        letter-spacing: 0.1em;
+        line-height: 1.6;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .gazette-screen {
+        padding: 16px 14px 32px;
+    }
+
+    .gazette-topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .text-back {
+        align-self: flex-start;
+        min-height: 44px;
+    }
+
+    .gazette-nav {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .gazette-nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    .gazette-nav .nav-pill {
+        grid-column: 1 / -1;
+    }
+
+    .gazette-header h1 {
+        font-size: clamp(1.8rem, 9vw, 2.3rem);
+        line-height: 1.2;
+    }
+
+    .gazette-kicker {
+        letter-spacing: 0.1em;
+        line-height: 1.6;
+    }
+
+    .letter-feature,
+    .letter-card,
+    .gazette-notices {
+        padding: 20px 16px;
+    }
+
+    .letter-meta {
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .read-link {
+        min-height: 44px;
+        padding: 9px 12px;
+        white-space: nowrap;
+    }
+
+    .letter-dialog {
+        width: calc(100% - 24px);
+        max-height: 85dvh;
+        overflow-y: auto;
+        padding: 24px 18px;
+    }
+
+    .dialog-close {
+        width: 44px;
+        height: 44px;
+        top: 8px;
+        right: 8px;
+    }
+
+    .letter-dialog h2 {
+        padding-right: 36px;
+    }
+
+    .letter-dialog .primary-button {
+        width: 100%;
+    }
+
+    .social-links a {
+        width: 44px;
+        height: 44px;
+    }
+
+    .emergency-links a {
+        padding: 8px 0;
     }
 }

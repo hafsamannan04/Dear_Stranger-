@@ -1,1 +1,1 @@
-// Guidelines navigation uses standard links to the main page.
+// 404 fallback page uses standard navigation links.
