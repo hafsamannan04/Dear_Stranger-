@@ -1,3 +1,4 @@
+// get letter id from the url query string
 const params = new URLSearchParams(window.location.search);
 const letterId = params.get("id");
 
@@ -9,8 +10,10 @@ const replyStatus = document.getElementById("replyStatus");
 const repliesList = document.getElementById("repliesList");
 const replyCount = document.getElementById("replyCount");
 
+// load the matching letter from store
 const currentLetter = window.DSStore ? window.DSStore.getLetterById(letterId) : null;
 
+// display letter paragraphs and all replies
 function renderLetterAndReplies() {
     if (greetingEl && currentLetter) {
         greetingEl.textContent = currentLetter.title || "Dear Stranger,";
@@ -50,8 +53,10 @@ function renderLetterAndReplies() {
     });
 }
 
+// initial render
 renderLetterAndReplies();
 
+// handle submitting a new reply
 if (replyForm) {
     replyForm.addEventListener("submit", (event) => {
         event.preventDefault();

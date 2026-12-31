@@ -11,9 +11,13 @@
     <link rel="stylesheet" href="diary.css">
 </head>
 <body>
+
+    <!-- header & nav -->
     <header class="site-header">
         <div class="brand-block">
             <a class="brand-wordmark" href="../index.html#chooseScreen">
+
+                 <!-- feather icon -->
                 <svg class="brand-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
                     <line x1="16" y1="8" x2="2" y2="22"></line>
@@ -44,6 +48,7 @@
             <p>Only you can see these pages.</p>
         </section>
 
+        <!-- entries grid + search/add sidebar -->
         <div class="diary-layout">
             <section id="entriesView" class="diary-view" aria-label="Diary entries">
                 <div id="diaryEntriesList" class="entries-grid"></div>
@@ -56,6 +61,7 @@
             </aside>
         </div>
 
+         <!-- modal for creating/editing entries -->
         <dialog id="diaryEntryDialog" class="diary-dialog">
             <form id="diaryEntryForm" method="dialog">
                 <h2 id="diaryDialogTitle">New diary entry</h2>
@@ -70,6 +76,7 @@
             </form>
         </dialog>
 
+        <!-- footer -->
         <footer class="site-footer">
             <div class="footer-grid">
                 <div class="footer-col">
@@ -107,6 +114,7 @@
         </footer>
     </main>
 
+    <!-- scripts -->
     <script src="store.js"></script>
     <script src="diary.js"></script>
 </body>

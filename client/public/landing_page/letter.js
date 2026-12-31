@@ -1,3 +1,4 @@
+// grab dom elements for the reply form and list
 const replyForm = document.getElementById("replyForm");
 const replyInput = document.getElementById("replyInput");
 const replyStatus = document.getElementById("replyStatus");
@@ -5,6 +6,7 @@ const repliesList = document.getElementById("repliesList");
 const replyCount = document.getElementById("replyCount");
 
 if (replyForm) {
+    // append new reply on submit and bump the counter
     replyForm.addEventListener("submit", event => {
         event.preventDefault();
         const text = replyInput.value.trim();
@@ -14,6 +16,7 @@ if (replyForm) {
             return;
         }
 
+        // build reply card using textContent for the body to avoid xss
         const item = document.createElement("article");
         item.className = "reply-item";
         item.innerHTML =
@@ -23,6 +26,7 @@ if (replyForm) {
         item.querySelector("p").textContent = text;
         repliesList.appendChild(item);
 
+        // update visible count in memory only
         const currentCount = Number(replyCount.textContent || "0");
         replyCount.textContent = String(currentCount + 1);
 

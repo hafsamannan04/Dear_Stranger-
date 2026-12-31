@@ -1,4 +1,4 @@
-/* fonts for headings and normal text */
+/* fonts for headings and text */
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
 /* maroon, rose, gold, and ivory theme */
@@ -25,7 +25,7 @@ body {
     min-height: 100vh;
 }
 
-/* ===== Header ===== */
+/* Header */
 
 .site-header {
     display: flex;
@@ -88,7 +88,7 @@ body {
     border-bottom-color: #f2a93b;
 }
 
-/* ===== Sent confirmation card ===== */
+/* Sent confirmation card */
 
 main {
     max-width: 1120px;
@@ -193,7 +193,7 @@ main {
     color: var(--muted);
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     margin-top: 72px;
@@ -288,7 +288,7 @@ main {
     text-decoration: none;
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 780px) {
     .site-header {

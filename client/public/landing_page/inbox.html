@@ -11,9 +11,13 @@
     <link rel="stylesheet" href="inbox.css">
 </head>
 <body>
+
+    <!-- header & nav -->
     <header class="site-header">
         <div class="brand-block">
             <a class="brand-wordmark" href="../index.html#chooseScreen">
+
+                 <!-- feather icon -->
                 <svg class="brand-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
                     <line x1="16" y1="8" x2="2" y2="22"></line>
@@ -44,6 +48,7 @@
             <p>Kind words from strangers.</p>
         </section>
 
+        <!-- inbox sidebar + letter/reply viewer -->
         <section class="inbox" aria-label="Letter replies inbox">
             <aside class="notif" id="notifications">
                 <p class="nonotif">Empty</p>
@@ -59,6 +64,7 @@
             <div class="inboxcontent">
                 <p id="selectLetter" class="noselected">No Letter Selected</p>
 
+                <!-- shown when a letter is clicked -->
                 <div id="selectedLetter" hidden>
                     <article class="lettercard">
                         <small>A LETTER FROM A WRITER</small>
@@ -81,6 +87,7 @@
             </div>
         </section>
 
+        <!-- footer -->
         <footer class="site-footer">
             <div class="footer-grid">
                 <div class="footer-col">
@@ -118,6 +125,7 @@
         </footer>
     </main>
 
+    <!-- scripts -->
     <script src="store.js"></script>
     <script src="inbox.js"></script>
 </body>

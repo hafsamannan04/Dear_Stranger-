@@ -1,4 +1,4 @@
-/* fonts for headings and body text */
+/* fonts for headings and text */
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
 :root {
@@ -26,7 +26,7 @@ body {
     font-family: "Lora", Georgia, serif;
 }
 
-/* ===== Header ===== */
+/* Header */
 
 .site-header {
     max-width: 1120px;
@@ -85,7 +85,7 @@ body {
     color: var(--accent) !important;
 }
 
-/* ===== Hero ===== */
+/* Hero */
 
 .hiw-main {
     max-width: 1040px;
@@ -134,7 +134,7 @@ body {
     font-size: 1rem;
 }
 
-/* ===== Steps ===== */
+/* Steps */
 
 .steps-track {
     position: relative;
@@ -200,7 +200,7 @@ body {
     line-height: 1.7;
 }
 
-/* ===== Role comparison ===== */
+/* Role comparison */
 
 .role-compare {
     margin-top: 28px;
@@ -236,7 +236,7 @@ body {
     font-size: 0.92rem;
 }
 
-/* ===== Buttons ===== */
+/* Buttons */
 
 .hiw-cta {
     margin-top: 28px;
@@ -270,7 +270,7 @@ body {
     color: var(--accent);
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     max-width: 1120px;
@@ -304,7 +304,7 @@ body {
     color: var(--accent);
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 820px) {
     .steps-track,

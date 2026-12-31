@@ -1,4 +1,4 @@
-/* fonts used for headings and normal text */
+/* fonts used for text */
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
 :root {
@@ -28,7 +28,7 @@ body {
     min-height: 100vh;
 }
 
-/* ===== Header ===== */
+/* Header */
 
 .site-header {
     display: flex;
@@ -92,7 +92,7 @@ body {
     border-bottom-color: #f2a93b;
 }
 
-/* ===== Welcome section ===== */
+/* Welcome section */
 
 main {
     max-width: 1180px;
@@ -126,7 +126,7 @@ main {
     font-size: 1.02rem;
 }
 
-/* ===== Start writing card and stats ===== */
+/* Start writing card and stats */
 
 .card {
     display: grid;
@@ -205,7 +205,7 @@ main {
     font-size: 0.88rem;
 }
 
-/* ===== Recent replies and last entry ===== */
+/* Recent replies and last entry */
 
 .bottomsection {
     display: grid;
@@ -270,7 +270,7 @@ main {
     line-height: 1.6;
 }
 
-/* ===== Writing area ===== */
+/* Writing area */
 
 .writing {
     display: none;
@@ -392,7 +392,7 @@ main {
     font-size: 0.82rem;
 }
 
-/* ===== Buttons ===== */
+/* Buttons */
 
 .send-btn {
     width: 100%;
@@ -431,7 +431,7 @@ main {
     transition: opacity 0.3s ease;
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     margin-top: 64px;
@@ -525,7 +525,7 @@ main {
     text-decoration: none;
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 820px) {
     .site-header {

@@ -31,7 +31,7 @@ body {
     min-height: 100vh;
 }
 
-/* ===== Header ===== */
+/* Header */
 
 .site-header {
     display: flex;
@@ -96,7 +96,7 @@ body {
     border-bottom-color: var(--gold);
 }
 
-/* ===== Page intro ===== */
+/* Page intro */
 
 main {
     max-width: 1180px;
@@ -131,7 +131,7 @@ main {
     font-size: 1rem;
 }
 
-/* ===== Published layout + sidebar ===== */
+/* Published layout and sidebar */
 
 .published-layout {
     display: grid;
@@ -167,7 +167,7 @@ main {
     line-height: 1.9;
 }
 
-/* ===== Letters list ===== */
+/* Letters list */
 
 .letters {
     display: flex;
@@ -258,7 +258,7 @@ main {
     color: #fff4ec;
 }
 
-/* ===== Status box ===== */
+/* Status box */
 
 .letterstatus {
     background: var(--surface-elevated);
@@ -328,7 +328,7 @@ main {
     text-decoration: underline;
 }
 
-/* ===== Reader view ===== */
+/* Reader view */
 
 .letterlist {
     transition: opacity 0.3s ease;
@@ -391,7 +391,7 @@ main {
     color: var(--ink);
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     margin-top: 64px;
@@ -486,7 +486,7 @@ main {
     text-decoration: none;
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 960px) {
     .published-layout {

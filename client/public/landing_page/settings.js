@@ -1,3 +1,4 @@
+// tab switching for settings panels
 const tabButtons = document.querySelectorAll(".tab-btn");
 const panels = {
     accountSection: document.getElementById("accountSection"),
@@ -22,6 +23,7 @@ tabButtons.forEach((btn) => {
     });
 });
 
+// load and save local preferences via DSStore
 const penNameInput = document.getElementById("penNameInput");
 const accountStatus = document.getElementById("accountStatus");
 const privateDefault = document.getElementById("privateDefault");
@@ -53,6 +55,7 @@ if (window.DSStore) {
     }
 }
 
+// inject modal styles once
 function ensureModalStyles() {
     if (document.getElementById("dsModalStyles")) return;
     const style = document.createElement("style");
@@ -154,6 +157,7 @@ function ensureModalStyles() {
     document.head.appendChild(style);
 }
 
+// custom confirmation dialog for account deletion
 function openDeleteModal() {
     return new Promise((resolve) => {
         ensureModalStyles();
@@ -201,6 +205,7 @@ function openDeleteModal() {
     });
 }
 
+// delete account via API and wipe local state
 const deleteBtn = document.getElementById("deleteAccountBtn");
 const dangerStatus = document.getElementById("dangerStatus");
 if (deleteBtn && dangerStatus) {

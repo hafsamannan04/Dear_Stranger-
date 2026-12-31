@@ -1,3 +1,4 @@
+// sample letter texts for the modal
 const letters = {
     feature:
         "I moved to a new city three months ago and I haven't said more than ten words out loud in a week. Some days I wonder if anyone would notice if I disappeared into the crowd...",
@@ -17,6 +18,7 @@ const letters = {
 
 const dialog = document.getElementById("letterDialog");
 
+// open popup with the clicked letter
 document.querySelectorAll("[data-letter]").forEach(button => {
     button.addEventListener("click", () => {
         document.getElementById("dialogLetterText").textContent =
@@ -33,6 +35,7 @@ document.querySelector(".dialog-close").addEventListener("click", () => {
     dialog.close();
 });
 
+// handle reply button click
 document.getElementById("sendReply").addEventListener("click", () => {
     const reply = document.getElementById("replyText").value.trim();
     const message = document.getElementById("replyMessage");
@@ -46,6 +49,7 @@ document.getElementById("sendReply").addEventListener("click", () => {
     }
 });
 
+// close modal when clicking outside it
 dialog.addEventListener("click", event => {
     if (event.target === dialog) {
         dialog.close();

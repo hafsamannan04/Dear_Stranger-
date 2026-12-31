@@ -1,3 +1,4 @@
+// localStorage key for private diary entries
 const DIARY_KEY = "dear_stranger_diary_v1";
 
 function getSelectedPrivacy() {
@@ -26,6 +27,7 @@ function publicNote() {
     if (status) status.textContent = "Reviewed before joining the Gazette";
 }
 
+// swap desk view for the editor and apply saved default privacy
 function startWriting() {
     const desk = document.getElementById("desk");
     const writeSection = document.getElementById("writeSection");
@@ -101,6 +103,7 @@ function saveDiaryEntry(text) {
     }
 }
 
+// save privately or push to DSStore and redirect
 function submitNote() {
     const textarea = document.getElementById("letter");
     const status = document.getElementById("writeStatus");
@@ -130,6 +133,7 @@ function submitNote() {
     window.location.href = "letter-sent.html";
 }
 
+// load counts, recent replies, and last diary entry
 function hydrateDesk() {
     const diaryEntries = readDiaryEntries();
     const letters = window.DSStore ? window.DSStore.getLetters() : [];
@@ -182,6 +186,7 @@ function openWriteFromHash() {
     }
 }
 
+// initial setup
 document.addEventListener("DOMContentLoaded", () => {
     hydrateDesk();
     countCharacters();

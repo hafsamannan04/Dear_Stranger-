@@ -1,4 +1,4 @@
-/* fonts used for headings and normal text */
+/* fonts used for headings and text */
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
 /* colour theme : maroon, rose, gold, ivory */
@@ -25,7 +25,7 @@ body {
     min-height: 100vh;
 }
 
-/* ===== Header ===== */
+/* Header */
 
 .site-header {
     display: flex;
@@ -81,7 +81,7 @@ body {
     background: var(--surface);
 }
 
-/* ===== 404 box ===== */
+/* 404 box */
 
 main {
     max-width: 1120px;
@@ -132,7 +132,7 @@ main {
     font-size: 0.98rem;
 }
 
-/* ===== Buttons ===== */
+/* Buttons */
 
 .actions {
     display: flex;
@@ -163,7 +163,7 @@ main {
     color: var(--accent);
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     margin-top: 64px;
@@ -253,7 +253,7 @@ main {
     text-decoration: none;
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 760px) {
     .footer-grid {

@@ -1,4 +1,4 @@
-/* fonts for headings and body text */
+/* fonts for headings and text */
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
 :root {
@@ -25,7 +25,7 @@ body {
     min-height: 100vh;
 }
 
-/* ===== Header ===== */
+/* Header */
 
 .site-header {
     display: flex;
@@ -84,7 +84,7 @@ body {
     background: var(--surface);
 }
 
-/* ===== Letter sheet & replies ===== */
+/* Letter sheet and replies */
 
 main {
     max-width: 900px;
@@ -247,7 +247,7 @@ main {
     color: var(--accent);
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     margin-top: 64px;
@@ -342,7 +342,7 @@ main {
     text-decoration: none;
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 760px) {
     .footer-grid {

@@ -1,4 +1,4 @@
-/* fonts for headings and body text */
+/* fonts for headings and text */
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
 :root {
@@ -29,7 +29,7 @@ body {
     min-height: 100vh;
 }
 
-/* ===== Header ===== */
+/* Header */
 
 .site-header {
     display: flex;
@@ -94,7 +94,7 @@ body {
     border-bottom-color: var(--gold);
 }
 
-/* ===== Page intro ===== */
+/* Page intro */
 
 main {
     max-width: 1180px;
@@ -125,7 +125,7 @@ main {
     font-size: 1rem;
 }
 
-/* ===== Diary list & sidebar ===== */
+/*  Diary list & sidebar */
 
 .diary-layout,
 .diarynotes {
@@ -374,7 +374,7 @@ main {
     cursor: pointer;
 }
 
-/* ===== Reader view ===== */
+/* Reader view */
 
 .diarylist {
     transition: opacity 0.3s ease;
@@ -491,7 +491,7 @@ main {
     color: var(--muted);
 }
 
-/* ===== New / Edit Entry Dialog ===== */
+/* New / Edit Entry Dialog */
 
 .diary-dialog {
     width: min(560px, calc(100% - 32px));
@@ -555,7 +555,7 @@ main {
     margin-top: 0;
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     margin-top: 64px;
@@ -650,7 +650,7 @@ main {
     text-decoration: none;
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 820px) {
     .site-header {

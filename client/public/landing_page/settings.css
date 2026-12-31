@@ -1,6 +1,7 @@
 /* fonts for headings and body text */
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
+/* color */
 :root {
     --bg: #fff4ec;
     --surface: #fffaf5;
@@ -26,7 +27,7 @@ body {
     min-height: 100vh;
 }
 
-/* ===== Header ===== */
+/* Header */
 
 .site-header {
     display: flex;
@@ -90,7 +91,7 @@ body {
     border-bottom-color: #f2a93b;
 }
 
-/* ===== Page heading ===== */
+/* Page heading */
 
 main {
     max-width: 1080px;
@@ -115,7 +116,7 @@ main {
     color: var(--accent);
 }
 
-/* ===== Tabs and panels ===== */
+/* Tabs and panels */
 
 .settings-layout {
     display: grid;
@@ -124,6 +125,7 @@ main {
     align-items: start;
 }
 
+/* sidebar tab list */
 .settings-nav {
     display: flex;
     flex-direction: column;
@@ -176,6 +178,7 @@ main {
     color: var(--accent);
 }
 
+/* form rows */
 .setting-row {
     display: flex;
     justify-content: space-between;
@@ -267,6 +270,7 @@ main {
     align-items: center;
 }
 
+/* reset / danger zone */
 .danger-panel {
     border-top-color: var(--danger);
     border-color: rgba(155, 27, 63, 0.35);
@@ -302,7 +306,7 @@ main {
     font-family: "DM Sans", sans-serif;
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     margin-top: 64px;
@@ -397,7 +401,7 @@ main {
     text-decoration: none;
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 780px) {
     .settings-layout,

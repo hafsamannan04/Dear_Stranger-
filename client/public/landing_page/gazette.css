@@ -1,4 +1,4 @@
-/* fonts for headings, letters, and body text */
+/* fonts for headings and text */
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
 :root {
@@ -46,7 +46,7 @@ button {
     display: none !important;
 }
 
-/* ===== Buttons ===== */
+/* Buttons */
 
 .primary-button,
 .outline-button {
@@ -91,7 +91,7 @@ button {
     border-color: var(--accent);
 }
 
-/* ===== Gazette header ===== */
+/* Gazette header */
 
 .gazette-screen {
     display: flex;
@@ -177,7 +177,7 @@ button {
     border-bottom: 1px solid #f2a93b;
 }
 
-/* ===== Letters layout ===== */
+/* Letters layout */
 
 .gazette-layout {
     max-width: 1180px;
@@ -262,7 +262,7 @@ button {
     color: #fff4ec;
 }
 
-/* ===== Notices sidebar ===== */
+/* Notices sidebar */
 
 .gazette-notices {
     background: var(--surface-elevated);
@@ -305,7 +305,7 @@ button {
     line-height: 1.5;
 }
 
-/* ===== Reply dialog ===== */
+/* Reply dialog */
 
 .letter-dialog {
     width: min(540px, 92vw);
@@ -378,7 +378,7 @@ button {
     color: var(--accent);
 }
 
-/* ===== Footer ===== */
+/* Footer */
 
 .site-footer {
     max-width: 1180px;
@@ -475,7 +475,7 @@ button {
     text-decoration: none;
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 980px) {
     .gazette-layout,
